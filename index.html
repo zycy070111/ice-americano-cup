@@ -35,6 +35,8 @@ main{max-width:980px;margin:auto;padding:16px}
 .badge{display:inline-block;background:#f5b544;color:#111;border-radius:99px;padding:2px 9px;font-weight:700;font-size:12px}
 .bound{display:inline-block;border:1px solid #7ee2a0;color:#7ee2a0;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 .unbound{display:inline-block;border:1px solid #5a6b84;color:#9fb0c3;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
+.warn{display:inline-block;border:1px solid #f5b544;color:#f5b544;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
+.banned{display:inline-block;border:1px solid #ff9aa5;color:#ff9aa5;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #33445f;background:#0b111b;color:#fff}
 button{background:#f5b544;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}
 button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -75,8 +77,9 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
-<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。</p>
+<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。账号详情里能看到设备指纹：同一设备多个账号会标黄警告，同设备已有账号报名时新账号报不了名（家人共用手机可点「放行此设备」）；「封设备」后这台设备换邮箱也注册/报名不了，注销账号后指纹记录仍保留。</p>
 <div id="acctList"></div>
+<h3>已封设备</h3><div id="bannedList"><p class="note">暂无已封设备。</p></div>
 <p class="note" id="acctHint"></p></section>
 
 
@@ -85,7 +88,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <li>报名成功马上出现在选手名单里，并绑定你的账号，登录后只能改自己的（已锁定的报名信息只有主办人能改）。</li>
 <li>填错了找管理员改；已绑定账号的选手登录后只能改自己的信息，管理员可修改/删除选手；已锁定的报名信息只有主办人能改。</li>
 <li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
-<li>自评档位S/A/B/C按自己实力估就行，只定初始积分（S=6、A=4、B=2、C=0），之后等级随动态积分变，虚报也占不到便宜；管理员可私下微调。</li></ol>
+<li>自评档位S/A/B/C按自己实力估就行，只定初始积分（S=6、A=4、B=2、C=0），之后等级随动态积分变，虚报也占不到便宜；管理员可私下微调。</li>
+<li>防重复注册：注册/报名时会记录设备指纹（浏览器特征哈希，只有管理员能看到）。一台设备只能报一个名，换邮箱重复注册会被认出；被封的设备注册/报名都会被拦。家人共用一台手机报名的，提前找管理员放行。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
 
 <section class="card" id="rules"><h2>赛制规则</h2>
@@ -161,6 +165,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <details><summary>打什么地图？平局怎么办？</summary><p class="note">只打航天基地，没有其他地图。打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜；同级平局加打1小局决胜。</p></details>
 <details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；自评只定初始积分，之后等级随战绩动态变，虚报低档位连赢也会很快被顶上去。</p></details>
 <details><summary>报名后能改信息吗？</summary><p class="note">能。先注册再报名，报名绑定账号后登录只能改自己的，管理员能改选手信息；已锁定的报名信息只有主办人能改，其他管理员和选手本人都改不了。</p></details>
+<details><summary>为什么提示这台设备已有账号报名？</summary><p class="note">防重复注册：一台设备只能报一个名，换邮箱再注册也会被设备指纹认出。家人共用一台手机的，找管理员放行此设备；被封的设备不能注册/报名，申诉找管理员。</p></details>
 <details><summary>想注销账号怎么办？</summary><p class="note">找管理员注销：报名和登录账号会一起删掉，不可恢复，之后可用同一邮箱重新注册。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
@@ -207,7 +212,7 @@ function createClient(url,key){
       if(session&&session.expires_at&&session.expires_at<Math.floor(Date.now()/1000)+30)await refresh();
       return {data:{session:session&&session.user?session:null}};
     },
-    async signUp(o){try{const d=await req('/auth/v1/signup',{method:'POST',body:{email:o.email,password:o.password}});setSession(d);notify();return {data:d,error:null}}catch(e){return {data:null,error:e}}},
+    async signUp(o){try{const d=await req('/auth/v1/signup',{method:'POST',body:{email:o.email,password:o.password,data:o.data||{}}});setSession(d);notify();return {data:d,error:null}}catch(e){return {data:null,error:e}}},
     async signInWithPassword(o){try{const d=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:o.email,password:o.password}});setSession(d);notify();return {data:d,error:null}}catch(e){return {data:null,error:e}}},
     async signOut(){try{await req('/auth/v1/logout',{method:'POST',body:{}})}catch(e){}session=null;save();notify();return {error:null}},
     onAuthStateChange(cb){listeners.push(cb);return {data:{subscription:{unsubscribe(){}}}} }
@@ -246,7 +251,8 @@ const SUPER_EMAIL='3258916636@qq.com';
 // 锁定条目：只有超级管理员（zz）能改/删，其他管理员和选手本人都不能（RLS 同步拦截，见 lock-lht-player-migration.sql）
 const LOCKED_PLAYER_ID='4fc25e68-cea0-44a0-9add-3f2510ab9a73';
 const LOCKED_GAME_ID='lht是区';
-let sb=null,user=null,isAdmin=false,isSuper=false,players=[],accounts=[],editing=null,claiming=false;
+let sb=null,user=null,isAdmin=false,isSuper=false,players=[],accounts=[],bannedDevices=[],editing=null,claiming=false;
+let deviceInfoPromise=null,deviceStatus=null,lastRecordKey='',lastRecordAt=0;
 const PENDING_KEY='ice_cup_pending_game_id';
 
 function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
@@ -274,16 +280,34 @@ function renderAccounts(){
   if(!isAdmin)return;
   $('acctCount').textContent='（'+accounts.length+'个账号）';
   $('acctList').innerHTML=accounts.map(a=>`<details class="player acct"><summary><span class="amail">${esc(a.email||'（无邮箱）')}</span><span class="chev">▾</span></summary>
-   <div class="pdetail">${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
-   <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}</p>
-   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)&&(!players.some(p=>isLocked(p)&&p.owner_id===a.user_id)||isSuper)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
+   <div class="pdetail">${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}${a.duplicate_accounts>0?`<span class="warn">同设备多账号（另有${a.duplicate_accounts}个）</span>`:''}${a.is_banned?'<span class="banned">设备已封</span>':''}${a.is_whitelisted?'<span class="bound">设备已放行</span>':''}
+   <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}${a.fingerprint?'<br>设备指纹：'+esc(fpShort(a.fingerprint)):'<br>设备指纹：未记录（还没登录过新版官网）'}</p>
+   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${a.fingerprint&&a.email!==SUPER_EMAIL?(a.is_banned?`<button class="ghost" data-unban="${a.user_id}">解封设备</button>`:`<button class="danger" data-ban="${a.user_id}">封设备</button>`)+(a.is_whitelisted?`<button class="ghost" data-unwhitelist="${a.user_id}">取消放行</button>`:`<button class="ghost" data-whitelist="${a.user_id}">放行此设备</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)&&(!players.some(p=>isLocked(p)&&p.owner_id===a.user_id)||isSuper)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
    </details>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
   document.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>delAccount(b.dataset.deluser));
+  document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banDevice(b.dataset.ban));
+  document.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>unbanDevice(b.dataset.unban));
+  document.querySelectorAll('[data-whitelist]').forEach(b=>b.onclick=()=>whitelistDevice(b.dataset.whitelist,true));
+  document.querySelectorAll('[data-unwhitelist]').forEach(b=>b.onclick=()=>whitelistDevice(b.dataset.unwhitelist,false));
   document.querySelectorAll('[data-makeadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.makeadmin,true));
   document.querySelectorAll('[data-unadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.unadmin,false));
 }
 function rpcMissing(error){
   return error&&(error.status===404||/PGRST202|does not exist|not found|schema cache/i.test(error.message||''));
+}
+function renderBannedDevices(){
+  const el=$('bannedList');if(!el)return;
+  el.innerHTML=bannedDevices.map((b,i)=>`<details class="player acct"><summary><span class="amail">${esc(b.game_id||b.email||'未知设备')} · 指纹 ${esc(fpShort(b.fingerprint))}</span><span class="chev">▾</span></summary>
+   <div class="pdetail"><p class="note">${b.email?'邮箱：'+esc(b.email)+'<br>':''}${b.reason?'原因：'+esc(b.reason)+'<br>':''}封于 ${b.banned_at?esc(new Date(b.banned_at).toLocaleString('zh-CN')):'未知'}</p>
+   <div class="row"><button class="ghost" data-unbanidx="${i}">解封设备</button></div></div></details>`).join('')
+   ||'<p class="note">暂无已封设备。</p>';
+  document.querySelectorAll('[data-unbanidx]').forEach(btn=>btn.onclick=async()=>{
+    const b=bannedDevices[Number(btn.dataset.unbanidx)];if(!b)return;
+    if(!confirm('解封这台设备？解封后它能重新注册/报名。'))return;
+    const {error}=await sb.rpc('admin_unban_device',{p_fingerprint:b.fingerprint,p_device_id:b.device_id});
+    if(error){alert('解封失败：'+error.message);return}
+    await loadAccounts();alert('已解封。');
+  });
 }
 async function loadAccounts(){
   if(!isAdmin){accounts=[];renderAccounts();return}
@@ -294,6 +318,8 @@ async function loadAccounts(){
     return;
   }
   accounts=data||[];setHint($('acctHint'),'');renderAccounts();
+  const bd=await sb.rpc('admin_list_banned_devices');
+  bannedDevices=bd.error?[]:(bd.data||[]);renderBannedDevices();
 }
 async function loadPlayers(){
   const {data,error}=await sb.from('players').select('*').order('created_at',{ascending:true});
@@ -303,9 +329,84 @@ async function loadPlayers(){
 async function refreshAuth(){
   const {data}=await sb.auth.getSession();user=data.session?.user||null;isAdmin=false;isSuper=!!user&&user.email===SUPER_EMAIL;
   if(user){const {data:adm,error}=await sb.rpc('is_admin');if(!error)isAdmin=!!adm;}
-  render();await loadAccounts();
+  render();await recordDevice();render();await loadAccounts();
 }
 const normId=s=>String(s||'').trim().toLowerCase();
+// 设备指纹：浏览器特征哈希（不是机器码，换浏览器/清数据可能变；同型号手机也可能相近）
+// 只用于防重复注册标记/封禁拦截，管理员可见，普通选手看不到别人的指纹。
+async function sha256Hex(str){
+  try{
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  let h1=0x811c9dc5,h2=0x01000193; // 无 subtle 时的兜底哈希（非加密，仅作标识）
+  for(let i=0;i<str.length;i++){h1=Math.imul(h1^str.charCodeAt(i),0x01000193);h2=Math.imul(h2+str.charCodeAt(i),31)}
+  return 'fnv'+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+function canvasSignal(){
+  try{
+    const c=document.createElement('canvas');c.width=220;c.height=40;
+    const x=c.getContext('2d');x.textBaseline='top';x.font='16px Arial';
+    x.fillStyle='#f60';x.fillRect(10,10,90,24);x.fillStyle='#069';
+    x.fillText('冰美式杯 fingerprint',12,12);x.fillStyle='rgba(120,40,200,.6)';
+    x.fillText('冰美式杯 fingerprint',14,14);
+    return c.toDataURL();
+  }catch(e){return ''}
+}
+function webglSignal(){
+  try{
+    const c=document.createElement('canvas');
+    const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(!gl)return '';
+    const ext=gl.getExtension('WEBGL_debug_renderer_info');
+    return ext?(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)+'|'+gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
+  }catch(e){return ''}
+}
+function getDeviceInfo(){
+  if(deviceInfoPromise)return deviceInfoPromise;
+  deviceInfoPromise=(async()=>{
+    let deviceId='';
+    try{
+      deviceId=localStorage.getItem('ice_cup_device_id')||'';
+      if(!deviceId){
+        deviceId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'dev-'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+        localStorage.setItem('ice_cup_device_id',deviceId);
+      }
+    }catch(e){}
+    const n=navigator,sc=window.screen||{};
+    const dims=[sc.width||0,sc.height||0].sort((a,b)=>b-a).join('x'); // 横竖屏不影响
+    const screenStr=dims+'@'+(window.devicePixelRatio||1)+'/'+(sc.colorDepth||'');
+    let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    const signals=[n.userAgent||'',n.platform||'',n.language||'',(n.languages||[]).join(','),
+      tz,screenStr,n.hardwareConcurrency||'',n.deviceMemory||'',n.maxTouchPoints||'',
+      canvasSignal(),webglSignal()].join('||');
+    const fingerprint=await sha256Hex(signals);
+    return {fingerprint,device_id:deviceId,ua:(n.userAgent||'').slice(0,300),
+      platform:n.platform||'',screen:screenStr};
+  })();
+  return deviceInfoPromise;
+}
+const fpShort=fp=>fp?String(fp).slice(0,8):'';
+// 登录后记录指纹；被封设备直接踢下线（管理员/超级管理员豁免，避免把自己锁门外）
+// 迁移未运行时 RPC 不存在，静默跳过，不影响正常使用。
+async function recordDevice(force){
+  if(!sb||!user)return null;
+  const key=user.id;
+  if(!force&&key===lastRecordKey&&Date.now()-lastRecordAt<60000)return deviceStatus;
+  try{
+    const d=await getDeviceInfo();
+    const {data,error}=await sb.rpc('record_device',{p_fingerprint:d.fingerprint,p_device_id:d.device_id,p_ua:d.ua,p_platform:d.platform,p_screen:d.screen});
+    if(error)return null;
+    lastRecordKey=key;lastRecordAt=Date.now();deviceStatus=data;
+    if(data&&data.banned&&!isAdmin&&!isSuper){
+      alert('乐乐 就你还想挑战权威？\n这台设备已被封禁，不能注册/报名。');
+      await sb.auth.signOut();user=null;isAdmin=false;isSuper=false;resetForm();render();
+    }
+    return data;
+  }catch(e){return null}
+}
 async function claimByGameId(gameId){
   const {data,error}=await sb.rpc('claim_player',{p_game_id:gameId});
   if(error)throw error;
@@ -373,6 +474,28 @@ async function setAdmin(userId,make){
   if(error){alert(rpcMissing(error)?'设置管理员还没开通：需先在 Supabase SQL Editor 运行 super-admin-migration.sql。':'操作失败：'+error.message);return}
   await loadAccounts();alert(make?'已设为管理员。':'已取消管理员。');
 }
+async function banDevice(userId){
+  if(!isAdmin)return;const a=accounts.find(x=>x.user_id===userId);if(!a||!a.fingerprint)return;
+  const label=a.game_id?a.game_id+'（'+(a.email||'')+'）':(a.email||userId);
+  if(!confirm('封掉「'+label+'」的设备？封后这台设备换邮箱也注册/报名不了（账号本身不删，要删账号用「注销账号」）。'))return;
+  const {error}=await sb.rpc('admin_ban_device',{p_fingerprint:a.fingerprint,p_device_id:a.device_id,p_reason:'管理员封禁'});
+  if(error){alert(rpcMissing(error)?'封设备还没开通：需先在 Supabase SQL Editor 运行 device-fingerprint-migration.sql。':'封设备失败：'+error.message);return}
+  await loadAccounts();alert('已封设备。');
+}
+async function unbanDevice(userId){
+  if(!isAdmin)return;const a=accounts.find(x=>x.user_id===userId);if(!a||!a.fingerprint)return;
+  if(!confirm('解封这台设备？解封后它能重新注册/报名。'))return;
+  const {error}=await sb.rpc('admin_unban_device',{p_fingerprint:a.fingerprint,p_device_id:a.device_id});
+  if(error){alert('解封失败：'+error.message);return}
+  await loadAccounts();alert('已解封。');
+}
+async function whitelistDevice(userId,allow){
+  if(!isAdmin)return;const a=accounts.find(x=>x.user_id===userId);if(!a||!a.fingerprint)return;
+  if(!confirm(allow?'放行这台设备？放行后同设备多个账号都能报名（家人共用手机时用）。':'取消放行？之后同设备只能一个账号报名。'))return;
+  const {error}=await sb.rpc('admin_whitelist_device',{p_fingerprint:a.fingerprint,p_device_id:a.device_id,p_allow:allow});
+  if(error){alert(rpcMissing(error)?'放行还没开通：需先在 Supabase SQL Editor 运行 device-fingerprint-migration.sql。':'操作失败：'+error.message);return}
+  await loadAccounts();alert(allow?'已放行此设备。':'已取消放行。');
+}
 function resetForm(){editing=null;$('f').reset();$('f').tier.value='B';$('formTitle').textContent=user?'我的报名':'报名（先注册）';$('saveBtn').textContent=user?'保存报名':'先注册再报名';$('cancelEdit').hidden=true;render()}
 
 async function init(){
@@ -389,6 +512,7 @@ async function init(){
 }
 function zhErr(m){
   m=String(m||'');
+  if(/已被封禁|banned/i.test(m))return '这台设备已被封禁，不能重复注册。如有疑问找管理员申诉。';
   if(/already registered|already exists/i.test(m))return '这个邮箱已经注册过了，直接点登录。';
   if(/invalid login credentials/i.test(m))return '邮箱或密码不对；没注册过先点注册。';
   if(/password/i.test(m)&&/6|least|short/i.test(m))return '密码至少6位。';
@@ -405,7 +529,19 @@ async function authAction(kind){
   $('loginBtn').disabled=$('signupBtn').disabled=true;
   setHint($('loginHint'),kind==='signup'?'注册中…':'登录中…');
   try{
-    const {error}=kind==='signup'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+    let meta={};
+    if(kind==='signup'){
+      const d=await getDeviceInfo();
+      meta={device_fingerprint:d.fingerprint,device_id:d.device_id,device_platform:d.platform,device_screen:d.screen};
+      const chk=await sb.rpc('check_device_status',{p_fingerprint:d.fingerprint,p_device_id:d.device_id});
+      if(!chk.error&&chk.data&&chk.data.banned){
+        alert('乐乐 就你还想挑战权威？\n这台设备已被封禁，不能重复注册。');
+        setHint($('loginHint'),'这台设备已被封禁，不能重复注册。如有疑问找管理员申诉。','err');return}
+      if(!chk.error&&chk.data&&chk.data.duplicate_accounts>0&&!chk.data.whitelisted){
+        alert('乐乐 就你还想挑战权威？\n这台设备已经注册过账号了，不能重复注册。用原来的账号登录吧。');
+        setHint($('loginHint'),'这台设备已经注册过账号了，请用原来的账号登录；家人共用手机找管理员放行。','err');return}
+    }
+    const {error}=kind==='signup'?await sb.auth.signUp({email,password,data:meta}):await sb.auth.signInWithPassword({email,password});
     setHint($('loginHint'),error?(kind==='signup'?'注册失败：':'登录失败：')+zhErr(error.message):(kind==='signup'?'注册成功，已登录。':'登录成功。'),error?'err':'ok');
     if(!error){await refreshAuth();await loadPlayers();await tryAutoClaim();
       $('formCard').scrollIntoView({behavior:'smooth'});}
@@ -430,6 +566,13 @@ $('f').onsubmit=async e=>{
   const claimTarget=(dup&&user&&!dup.owner_id&&!mine)?dup:null;
   if(dup&&!claimTarget&&!(user&&dup.owner_id===user.id)){
     setHint($('hint'),dup.owner_id?'这个游戏ID已经报名并绑定账号了，填错/要改找管理员。':'这个游戏ID已经游客报名了：注册登录后填同一个游戏ID保存即可认领绑定，或找管理员改。','err');return}
+  if(!editing&&!mine&&!isAdmin){
+    const st=await recordDevice(true);
+    if(st&&st.banned){setHint($('hint'),'这台设备已被封禁，不能报名。如有疑问找管理员申诉。','err');return}
+    if(st&&st.duplicate_players>0&&!st.whitelisted){
+      alert('乐乐 就你还想挑战权威？\n这台设备已有其他账号报名，不能重复报名。');
+      setHint($('hint'),'这台设备已有其他账号报名，不能重复报名。家人共用一台手机的，找管理员放行此设备。','err');return}
+  }
   $('saveBtn').disabled=true;let error,claimed=false;
   try{
     if(claimTarget){
