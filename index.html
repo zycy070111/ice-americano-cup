@@ -59,7 +59,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
-<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。</p>
+<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限。</p>
 <div id="acctList"></div>
 <p class="note" id="acctHint"></p></section>
 
@@ -203,14 +203,15 @@ function createClient(url,key){
 }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb=null,user=null,isAdmin=false,players=[],accounts=[],editing=null,claiming=false;
+const SUPER_EMAIL='3258916636@qq.com';
+let sb=null,user=null,isAdmin=false,isSuper=false,players=[],accounts=[],editing=null,claiming=false;
 const PENDING_KEY='ice_cup_pending_game_id';
 
 function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
 function canEdit(p){return !!user&&(isAdmin||p.owner_id===user.id)}
 function render(){
   $('count').textContent='（'+players.length+'人）';
-  $('who').textContent=!user?'访客模式：可看名单，报名请先注册':(isAdmin?'管理员：可修改/删除所有选手，可注销账号':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
+  $('who').textContent=!user?'访客模式：可看名单，报名请先注册':(isSuper?'超级管理员：最高权限，可设置/取消管理员':isAdmin?'管理员：可修改/删除所有选手，可注销账号':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
   $('loginCard').hidden=!!user;$('logout').hidden=!user;
   if(!editing){$('formTitle').textContent=user?'我的报名':'报名（先注册）';$('saveBtn').textContent=user?'保存报名':'先注册再报名'}
   document.querySelectorAll('#f input,#f select,#f textarea').forEach(el=>el.disabled=!user&&!editing);
@@ -229,11 +230,13 @@ function renderAccounts(){
   if(!isAdmin)return;
   $('acctCount').textContent='（'+accounts.length+'个账号）';
   $('acctList').innerHTML=accounts.map(a=>`<div class="player" style="margin:8px 0">
-   <b>${esc(a.email||'（无邮箱）')}</b>${a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
+   <b>${esc(a.email||'（无邮箱）')}</b>${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
    <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}</p>
-   ${!a.is_admin&&(!user||a.user_id!==user.id)?`<div class="row"><button class="danger" data-deluser="${a.user_id}">注销账号</button></div>`:''}
+   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div>
    </div>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
   document.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>delAccount(b.dataset.deluser));
+  document.querySelectorAll('[data-makeadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.makeadmin,true));
+  document.querySelectorAll('[data-unadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.unadmin,false));
 }
 function rpcMissing(error){
   return error&&(error.status===404||/PGRST202|does not exist|not found|schema cache/i.test(error.message||''));
@@ -254,7 +257,7 @@ async function loadPlayers(){
   players=data||[];setHint($('listHint'),'');render();
 }
 async function refreshAuth(){
-  const {data}=await sb.auth.getSession();user=data.session?.user||null;isAdmin=false;
+  const {data}=await sb.auth.getSession();user=data.session?.user||null;isAdmin=false;isSuper=!!user&&user.email===SUPER_EMAIL;
   if(user){const {data:adm,error}=await sb.rpc('is_admin');if(!error)isAdmin=!!adm;}
   render();await loadAccounts();
 }
@@ -316,6 +319,14 @@ async function delAccount(userId){
   const {data,error}=await sb.rpc('admin_delete_account',{p_user_id:userId});
   if(error){alert(rpcMissing(error)?'注销功能还没开通：需先在 Supabase SQL Editor 运行 admin-delete-account-migration.sql。':'注销失败：'+error.message);return}
   await afterDeleteAccount(data,a&&a.game_id?a.game_id:label);
+}
+async function setAdmin(userId,make){
+  if(!isSuper)return;const a=accounts.find(x=>x.user_id===userId);
+  const label=a?(a.game_id?a.game_id+'（'+(a.email||'')+'）':(a.email||userId)):userId;
+  if(!confirm(make?'把「'+label+'」设为管理员？他能改/删全部选手、注销账号，但不能设置管理员。':'取消「'+label+'」的管理员？账号和报名保留。'))return;
+  const {error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_make_admin:make});
+  if(error){alert(rpcMissing(error)?'设置管理员还没开通：需先在 Supabase SQL Editor 运行 super-admin-migration.sql。':'操作失败：'+error.message);return}
+  await loadAccounts();alert(make?'已设为管理员。':'已取消管理员。');
 }
 function resetForm(){editing=null;$('f').reset();$('f').tier.value='B';$('formTitle').textContent=user?'我的报名':'报名（先注册）';$('saveBtn').textContent=user?'保存报名':'先注册再报名';$('cancelEdit').hidden=true;render()}
 
