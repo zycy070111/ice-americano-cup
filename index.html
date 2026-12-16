@@ -47,13 +47,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 #installBar{position:sticky;bottom:12px;z-index:9;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#1b2740;border:1px solid #f5b544;border-radius:14px;padding:12px 14px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 #installBar p{margin:0;font-size:14px;line-height:1.5}</style></head><body>
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
-<p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除全部选手，并可注销选手账号。</p>
+<p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除选手并可注销选手账号（已锁定的报名信息只有主办人能改）。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">动态积分·让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
 <div id="installBar" hidden><p><b>把冰美式杯放到桌面</b><br><span class="note" id="installText">像小程序一样点开就能报名看名单。</span></p><div class="row"><button id="installBtn" type="button">添加到桌面</button><button id="installClose" type="button" class="ghost">不用了</button></div></div>
 <section class="card" id="loginCard"><h2>先注册 / 登录</h2>
-<p class="note">报名要先注册：填邮箱和密码点注册（不用等邮件），登录后再去上方填报名表。报名信息会绑定到你的账号，之后只能改自己的。</p>
+<p class="note">报名要先注册：填邮箱和密码点注册（不用等邮件），登录后再去上方填报名表。报名信息会绑定到你的账号，之后只能改自己的（已锁定的报名信息只有主办人能改）。</p>
 <label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>密码<input id="password" type="password" autocomplete="current-password" placeholder="至少6位"></label>
 <div class="row"><button id="loginBtn" type="button">登录</button><button id="signupBtn" type="button" class="ghost">注册</button></div>
@@ -75,15 +75,15 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
-<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限。</p>
+<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。</p>
 <div id="acctList"></div>
 <p class="note" id="acctHint"></p></section>
 
 
 <section class="card" id="signup"><h2>报名说明</h2>
 <ol><li>先注册：在上方填邮箱和密码点注册（不用等邮件），登录后再填报名表。</li><li>填游戏ID、平台、段位、自评档位、常用枪/干员，点保存报名。</li>
-<li>报名成功马上出现在选手名单里，并绑定你的账号，登录后只能改自己的。</li>
-<li>填错了找管理员改；已绑定账号的选手登录后只能改自己的信息，管理员可修改/删除全部选手。</li>
+<li>报名成功马上出现在选手名单里，并绑定你的账号，登录后只能改自己的（已锁定的报名信息只有主办人能改）。</li>
+<li>填错了找管理员改；已绑定账号的选手登录后只能改自己的信息，管理员可修改/删除选手；已锁定的报名信息只有主办人能改。</li>
 <li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
 <li>自评档位S/A/B/C按自己实力估就行，只定初始积分（S=6、A=4、B=2、C=0），之后等级随动态积分变，虚报也占不到便宜；管理员可私下微调。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
@@ -160,7 +160,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
 <details><summary>打什么地图？平局怎么办？</summary><p class="note">只打航天基地，没有其他地图。打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜；同级平局加打1小局决胜。</p></details>
 <details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；自评只定初始积分，之后等级随战绩动态变，虚报低档位连赢也会很快被顶上去。</p></details>
-<details><summary>报名后能改信息吗？</summary><p class="note">能。先注册再报名，报名绑定账号后登录只能改自己的，管理员能改全部。</p></details>
+<details><summary>报名后能改信息吗？</summary><p class="note">能。先注册再报名，报名绑定账号后登录只能改自己的，管理员能改选手信息；已锁定的报名信息只有主办人能改，其他管理员和选手本人都改不了。</p></details>
 <details><summary>想注销账号怎么办？</summary><p class="note">找管理员注销：报名和登录账号会一起删掉，不可恢复，之后可用同一邮箱重新注册。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
@@ -243,21 +243,26 @@ function createClient(url,key){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUPER_EMAIL='3258916636@qq.com';
+// 锁定条目：只有超级管理员（zz）能改/删，其他管理员和选手本人都不能（RLS 同步拦截，见 lock-lht-player-migration.sql）
+const LOCKED_PLAYER_ID='4fc25e68-cea0-44a0-9add-3f2510ab9a73';
+const LOCKED_GAME_ID='lht是区';
 let sb=null,user=null,isAdmin=false,isSuper=false,players=[],accounts=[],editing=null,claiming=false;
 const PENDING_KEY='ice_cup_pending_game_id';
 
 function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
-function canEdit(p){return !!user&&(isAdmin||p.owner_id===user.id)}
+function isLocked(p){return !!p&&(p.id===LOCKED_PLAYER_ID||String(p.game_id||'').trim().toLowerCase()===LOCKED_GAME_ID.toLowerCase())}
+function canEdit(p){return !!user&&(isLocked(p)?isSuper:(isAdmin||p.owner_id===user.id))}
+function canDelete(p){return !!user&&isAdmin&&(!isLocked(p)||isSuper)}
 function render(){
   $('count').textContent='（'+players.length+'人）';
-  $('who').textContent=!user?'访客模式：可看名单，报名请先注册':(isSuper?'超级管理员：最高权限，可设置/取消管理员':isAdmin?'管理员：可修改/删除所有选手，可注销账号':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
+  $('who').textContent=!user?'访客模式：可看名单，报名请先注册':(isSuper?'超级管理员：最高权限，可设置/取消管理员':isAdmin?'管理员：可修改/删除选手，可注销账号（锁定条目只有主办人能改）':'已登录：只能修改自己的报名（锁定条目只有主办人能改）')+(user.email?' · '+user.email:'');
   $('loginCard').hidden=!!user;$('logout').hidden=!user;
   if(!editing){$('formTitle').textContent=user?'我的报名':'报名（先注册）';$('saveBtn').textContent=user?'保存报名':'先注册再报名'}
   document.querySelectorAll('#f input,#f select,#f textarea').forEach(el=>el.disabled=!user&&!editing);
   $('list').innerHTML=players.map(p=>`<details class="player compact"><summary><span class="ptop"><span class="badge">${esc(p.tier||'B')}档</span><span class="chev">▾</span></span><b class="pname">${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</b><span class="pmeta">${esc(p.platform)} · ${esc(p.rank||'段位未填')}</span></summary>
-   <div class="pdetail">${p.owner_id?'<span class="bound">已绑定账号</span>':'<span class="unbound">游客报名</span>'}
+   <div class="pdetail">${p.owner_id?'<span class="bound">已绑定账号</span>':'<span class="unbound">游客报名</span>'}${isLocked(p)?'<span class="unbound">已锁定 · 只有主办人能改</span>':''}
    <p class="note">${esc(p.loadout||'常用枪/干员未填')}${p.motto?'<br>'+esc(p.motto):''}</p>
-   ${canEdit(p)?`<div class="row"><button class="ghost" data-edit="${p.id}">编辑</button>${isAdmin?`<button class="danger" data-del="${p.id}">删除报名</button>${p.owner_id&&p.owner_id!==user.id?`<button class="danger" data-delacct="${p.id}">注销账号</button>`:''}`:''}</div>`:''}
+   ${canEdit(p)||canDelete(p)?`<div class="row">${canEdit(p)?`<button class="ghost" data-edit="${p.id}">编辑</button>`:''}${canDelete(p)?`<button class="danger" data-del="${p.id}">删除报名</button>${p.owner_id&&p.owner_id!==user.id?`<button class="danger" data-delacct="${p.id}">注销账号</button>`:''}`:''}</div>`:''}
    </div></details>`).join('')||'<p class="note">暂无选手，第一个报名吧。</p>';
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPlayer(b.dataset.del));
@@ -271,7 +276,7 @@ function renderAccounts(){
   $('acctList').innerHTML=accounts.map(a=>`<details class="player acct"><summary><span class="amail">${esc(a.email||'（无邮箱）')}</span><span class="chev">▾</span></summary>
    <div class="pdetail">${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
    <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}</p>
-   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
+   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)&&(!players.some(p=>isLocked(p)&&p.owner_id===a.user_id)||isSuper)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
    </details>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
   document.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>delAccount(b.dataset.deluser));
   document.querySelectorAll('[data-makeadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.makeadmin,true));
@@ -324,12 +329,12 @@ async function tryAutoClaim(){
 function startEdit(id){
   const p=players.find(x=>x.id===id);if(!p||!canEdit(p))return;editing=p;
   for(const k of['game_id','platform','rank','tier','loadout','motto'])$('f')[k].value=p[k]||(k==='tier'?'B':'手机');
-  $('formTitle').textContent=isAdmin&&p.owner_id!==user.id?'管理员编辑：'+p.game_id:'我的报名';$('saveBtn').textContent='保存修改';
+  $('formTitle').textContent=isLocked(p)?'主办人编辑（已锁定）：'+p.game_id:(isAdmin&&p.owner_id!==user.id?'管理员编辑：'+p.game_id:'我的报名');$('saveBtn').textContent='保存修改';
   $('cancelEdit').hidden=false;setHint($('hint'),'保存后只更新这一名选手。');
   $('formCard').scrollIntoView({behavior:'smooth'});
 }
 async function delPlayer(id){
-  if(!isAdmin)return;const p=players.find(x=>x.id===id);
+  const p=players.find(x=>x.id===id);if(!p||!canDelete(p))return;
   if(!confirm('只删除「'+(p?.game_id||'')+'」的报名？账号保留，之后还能重新报名。'))return;
   const {error}=await sb.from('players').delete().eq('id',id);
   if(error){alert('删除失败：'+error.message);return}
@@ -345,14 +350,14 @@ async function afterDeleteAccount(data,label){
   alert(data&&data.deleted_account?'已注销「'+label+'」的账号，报名也已删除。':'已删除「'+label+'」的报名（该选手没有绑定账号）。');
 }
 async function delPlayerAccount(id){
-  if(!isAdmin)return;const p=players.find(x=>x.id===id);if(!p)return;
+  const p=players.find(x=>x.id===id);if(!p||!canDelete(p))return;
   if(!(await confirmDeleteAccount(p.game_id)))return;
   const {data,error}=await sb.rpc('admin_delete_player_account',{p_player_id:id});
   if(error){alert(rpcMissing(error)?'注销功能还没开通：需先在 Supabase SQL Editor 运行 admin-delete-account-migration.sql。':'注销失败：'+error.message);return}
   await afterDeleteAccount(data,p.game_id);
 }
 async function delAccount(userId){
-  if(!isAdmin)return;const a=accounts.find(x=>x.user_id===userId);
+  if(!isAdmin)return;if(!isSuper&&players.some(p=>isLocked(p)&&p.owner_id===userId))return;const a=accounts.find(x=>x.user_id===userId);
   const label=a?(a.game_id?a.game_id+'（'+(a.email||'')+'）':(a.email||userId)):userId;
   if(!(await confirmDeleteAccount(label)))return;
   const {data,error}=await sb.rpc('admin_delete_account',{p_user_id:userId});
@@ -362,7 +367,7 @@ async function delAccount(userId){
 async function setAdmin(userId,make){
   if(!isSuper)return;const a=accounts.find(x=>x.user_id===userId);
   const label=a?(a.game_id?a.game_id+'（'+(a.email||'')+'）':(a.email||userId)):userId;
-  if(!confirm(make?'把「'+label+'」设为管理员？他能改/删全部选手、注销账号，但不能设置管理员。':'取消「'+label+'」的管理员？账号和报名保留。'))return;
+  if(!confirm(make?'把「'+label+'」设为管理员？他能改/删选手、注销账号，但不能设置管理员，也改不了已锁定的报名信息。':'取消「'+label+'」的管理员？账号和报名保留。'))return;
   let {error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_is_super_admin:make});
   if(error&&rpcMissing(error)){({error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_make_admin:make}));}
   if(error){alert(rpcMissing(error)?'设置管理员还没开通：需先在 Supabase SQL Editor 运行 super-admin-migration.sql。':'操作失败：'+error.message);return}
@@ -416,8 +421,11 @@ $('f').onsubmit=async e=>{
   if(!user){setHint($('hint'),'请先注册/登录，再报名。','err');$('loginCard').scrollIntoView({behavior:'smooth'});return}
   const d=Object.fromEntries(new FormData(e.target));
   d.game_id=d.game_id.trim();if(!d.game_id){setHint($('hint'),'游戏ID不能为空。','err');return}
+  if(editing&&!canEdit(editing)){setHint($('hint'),'这条报名信息已锁定，只有主办人能改。','err');return}
   const dup=!editing?players.find(p=>normId(p.game_id)===normId(d.game_id)):null;
   const mine=user?players.find(p=>p.owner_id===user.id):null;
+  if(!editing&&mine&&isLocked(mine)&&!isSuper){setHint($('hint'),'你的报名信息已锁定，只有主办人能改；要改找主办人。','err');return}
+  if(!editing&&dup&&isLocked(dup)&&!isSuper){setHint($('hint'),'这个游戏ID的报名信息已锁定，只有主办人能改。','err');return}
   // 登录后填同游戏ID、且该条还是游客报名、自己还没有绑定行 → 认领绑定
   const claimTarget=(dup&&user&&!dup.owner_id&&!mine)?dup:null;
   if(dup&&!claimTarget&&!(user&&dup.owner_id===user.id)){

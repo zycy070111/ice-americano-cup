@@ -238,3 +238,6 @@ grant execute on function public.super_set_admin(uuid, boolean) to authenticated
 insert into public.admins (user_id)
 select id from auth.users where lower(email) = '3258916636@qq.com'
 on conflict do nothing;
+
+-- ===== 锁定「lht是区」报名信息（只有超级管理员能改，其他选手不变）=====
+-- 完整迁移见 lock-lht-player-migration.sql，重建库时在上面全部运行后再运行该文件。
