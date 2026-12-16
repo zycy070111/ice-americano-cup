@@ -9,6 +9,8 @@ main{max-width:980px;margin:auto;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .player{background:#0f1622;border:1px solid #2a3850;border-radius:12px;padding:14px}
 .badge{display:inline-block;background:#f5b544;color:#111;border-radius:99px;padding:2px 9px;font-weight:700;font-size:12px}
+.bound{display:inline-block;border:1px solid #7ee2a0;color:#7ee2a0;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
+.unbound{display:inline-block;border:1px solid #5a6b84;color:#9fb0c3;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #33445f;background:#0b111b;color:#fff}
 button{background:#f5b544;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}
 button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -20,12 +22,12 @@ details{border-top:1px solid #263248;padding:10px 0}summary{cursor:pointer;font-
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text-decoration:none;border:1px solid #3a4a66;border-radius:99px;padding:5px 12px;font-size:13px}
 </style></head><body>
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
-<p class="note">不用注册，填完就能报名。所有人可看选手名单；管理员可修改/删除全部选手。</p>
+<p class="note">不用注册，填完就能报名；注册登录后报名会自动绑定账号，游客报名后注册同游戏ID可自动认领。所有人可看选手名单；管理员可修改/删除全部选手。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">通缉值让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
 <section class="card" id="formCard"><h2 id="formTitle">快速报名（不用注册）</h2>
-<p class="note" id="formNote">填游戏ID、平台、段位、常用枪，点报名就进名单。改信息找管理员，或登录后改自己的。</p>
+<p class="note" id="formNote">填游戏ID、平台、段位、常用枪，点报名就进名单。先游客报名、后注册的：用同一台设备注册会自动认领；换了设备，登录后填同一个游戏ID保存，也会自动绑定。</p>
 <form id="f">
 <label>游戏ID<input name="game_id" required maxlength="30"></label>
 <label>平台<select name="platform"><option>手机</option><option>PC</option></select></label>
@@ -40,7 +42,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="loginCard"><h2>管理员 / 已注册选手登录</h2>
-<p class="note">报名不用登录。只有管理员改名单、或已注册选手改自己的信息时才需要登录。</p>
+<p class="note">报名不用登录。注册/登录后，报名信息会绑定到你的账号，之后只能改自己的；游客先报名的，注册后会自动认领同游戏ID的那条。</p>
 <label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>密码<input id="password" type="password" autocomplete="current-password" placeholder="至少6位"></label>
 <div class="row"><button id="loginBtn" type="button">登录</button><button id="signupBtn" type="button" class="ghost">注册</button></div>
@@ -48,8 +50,9 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 
 <section class="card" id="signup"><h2>报名说明</h2>
 <ol><li>不用注册、不用邮箱：在上方「快速报名」填游戏ID、平台、段位、自评档位、常用枪/干员，点立即报名。</li>
-<li>报名成功马上出现在选手名单里。</li>
-<li>填错了找管理员改；已注册选手登录后也能改自己的信息，管理员可修改/删除全部选手。</li>
+<li>报名成功马上出现在选手名单里，名单会标「已绑定账号」或「游客报名」。</li>
+<li>想自己改信息就注册一个账号：登录状态下报名会自动绑定；先游客报名后注册的，同一台设备会自动认领，换设备则登录后填同一个游戏ID保存即可绑定。</li>
+<li>填错了找管理员改；已绑定账号的选手登录后只能改自己的信息，管理员可修改/删除全部选手。</li>
 <li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
 <li>自评档位S/A/B按自己实力估就行，只用于战力校准和通缉值让分，管理员可私下微调。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
@@ -105,7 +108,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有通缉值让分和新锐组冠军，弱者也有目标。</p></details>
 <details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
 <details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；档位只用于校准让分。</p></details>
-<details><summary>报名后能改信息吗？</summary><p class="note">能，找管理员改；已注册选手登录后只能改自己的，管理员能改全部。</p></details>
+<details><summary>报名后能改信息吗？</summary><p class="note">能。游客报名找管理员改；注册账号并绑定后，登录只能改自己的，管理员能改全部。先游客报名后注册的，同一台设备会自动认领，换设备登录后填同一个游戏ID保存即可绑定。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
 </main>
@@ -114,7 +117,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb=null,user=null,isAdmin=false,players=[],editing=null;
+let sb=null,user=null,isAdmin=false,players=[],editing=null,claiming=false;
+const PENDING_KEY='ice_cup_pending_game_id';
 
 function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
 function canEdit(p){return !!user&&(isAdmin||p.owner_id===user.id)}
@@ -123,7 +127,7 @@ function render(){
   $('who').textContent=!user?'访客模式：直接填表报名，不用注册':(isAdmin?'管理员：可修改/删除所有选手':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
   $('loginCard').hidden=!!user;$('logout').hidden=!user;
   if(!editing){$('formTitle').textContent=user?'我的报名':'快速报名（不用注册）';$('saveBtn').textContent=user?'保存':'立即报名'}
-  $('list').innerHTML=players.map(p=>`<div class="player"><span class="badge">${esc(p.tier||'B')}档</span>
+  $('list').innerHTML=players.map(p=>`<div class="player"><span class="badge">${esc(p.tier||'B')}档</span>${p.owner_id?'<span class="bound">已绑定账号</span>':'<span class="unbound">游客报名</span>'}
    <h3>${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</h3>
    <p class="note">${esc(p.platform)} · ${esc(p.rank||'段位未填')}<br>${esc(p.loadout||'')}<br>${esc(p.motto||'')}</p>
    ${canEdit(p)?`<div class="row"><button class="ghost" data-edit="${p.id}">编辑</button>${isAdmin?`<button class="danger" data-del="${p.id}">删除</button>`:''}</div>`:''}
@@ -140,6 +144,27 @@ async function refreshAuth(){
   const {data}=await sb.auth.getSession();user=data.session?.user||null;isAdmin=false;
   if(user){const {data:adm,error}=await sb.rpc('is_admin');if(!error)isAdmin=!!adm;}
   render();
+}
+const normId=s=>String(s||'').trim().toLowerCase();
+async function claimByGameId(gameId){
+  const {data,error}=await sb.rpc('claim_player',{p_game_id:gameId});
+  if(error)throw error;
+  return data; // true=认领成功，false=无可认领（已被绑定/不存在/已有自己的报名）
+}
+async function tryAutoClaim(){
+  if(!user||claiming)return;
+  if(players.some(p=>p.owner_id===user.id)){localStorage.removeItem(PENDING_KEY);return}
+  const pending=localStorage.getItem(PENDING_KEY);
+  if(!pending)return;
+  const target=players.find(p=>!p.owner_id&&normId(p.game_id)===normId(pending));
+  if(!target)return;
+  claiming=true;
+  try{
+    const ok=await claimByGameId(target.game_id);
+    if(ok){localStorage.removeItem(PENDING_KEY);await loadPlayers();
+      setHint($('hint'),'已自动认领并绑定你的报名「'+target.game_id+'」，现在可以自己改信息了。','ok');}
+  }catch(e){/* claim_player 未部署时静默，手动填同ID保存时会提示 */}
+  claiming=false;
 }
 function startEdit(id){
   const p=players.find(x=>x.id===id);if(!p||!canEdit(p))return;editing=p;
@@ -164,8 +189,8 @@ async function init(){
     setHint($('listHint'),'配置完成后这里会显示真实选手名单。','err');return;
   }
   sb=createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
-  await refreshAuth();await loadPlayers();
-  sb.auth.onAuthStateChange(async()=>{await refreshAuth();await loadPlayers()});
+  await refreshAuth();await loadPlayers();await tryAutoClaim();
+  sb.auth.onAuthStateChange(async()=>{await refreshAuth();await loadPlayers();await tryAutoClaim()});
 }
 async function authAction(kind){
   const email=$('email').value.trim(),password=$('password').value;
@@ -184,19 +209,32 @@ $('f').onsubmit=async e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(e.target));
   d.game_id=d.game_id.trim();if(!d.game_id){setHint($('hint'),'游戏ID不能为空。','err');return}
-  if(!editing&&players.some(p=>p.game_id.trim().toLowerCase()===d.game_id.toLowerCase())){
-    setHint($('hint'),'这个游戏ID已经报名了，填错/要改找管理员。','err');return}
-  $('saveBtn').disabled=true;let error;
-  if(editing){
-    ({error}=await sb.from('players').update({...d,updated_at:new Date().toISOString()}).eq('id',editing.id));
-  }else if(user){
-    ({error}=await sb.from('players').upsert({owner_id:user.id,...d,updated_at:new Date().toISOString()},{onConflict:'owner_id'}));
-  }else{
-    ({error}=await sb.from('players').insert({...d}));
-  }
+  const dup=!editing?players.find(p=>normId(p.game_id)===normId(d.game_id)):null;
+  const mine=user?players.find(p=>p.owner_id===user.id):null;
+  // 登录后填同游戏ID、且该条还是游客报名、自己还没有绑定行 → 认领绑定
+  const claimTarget=(dup&&user&&!dup.owner_id&&!mine)?dup:null;
+  if(dup&&!claimTarget&&!(user&&dup.owner_id===user.id)){
+    setHint($('hint'),dup.owner_id?'这个游戏ID已经报名并绑定账号了，填错/要改找管理员。':'这个游戏ID已经游客报名了：注册登录后填同一个游戏ID保存即可认领绑定，或找管理员改。','err');return}
+  $('saveBtn').disabled=true;let error,claimed=false;
+  try{
+    if(claimTarget){
+      claimed=await claimByGameId(claimTarget.game_id);
+      if(!claimed)throw new Error('认领失败：这条报名可能刚被绑定，刷新后再看。');
+      ({error}=await sb.from('players').update({...d,updated_at:new Date().toISOString()}).eq('id',claimTarget.id));
+    }else if(editing){
+      ({error}=await sb.from('players').update({...d,updated_at:new Date().toISOString()}).eq('id',editing.id));
+    }else if(user){
+      ({error}=await sb.from('players').upsert({owner_id:user.id,...d,updated_at:new Date().toISOString()},{onConflict:'owner_id'}));
+    }else{
+      ({error}=await sb.from('players').insert({...d}));
+      if(!error)localStorage.setItem(PENDING_KEY,d.game_id);
+    }
+  }catch(e){error=e}
   $('saveBtn').disabled=false;
   if(error){setHint($('hint'),'保存失败：'+error.message,'err');return}
-  setHint($('hint'),user||editing?'已保存。':'报名成功，已进名单！','ok');resetForm();await loadPlayers();
+  if(user)localStorage.removeItem(PENDING_KEY);
+  setHint($('hint'),claimed?'已认领并绑定到你的账号，信息已保存。':(user||editing?'已保存，并绑定你的账号。':'报名成功，已进名单！之后注册账号会自动认领这条。'),'ok');
+  resetForm();await loadPlayers();
 };
 init();
 </script></body></html>

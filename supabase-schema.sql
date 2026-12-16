@@ -65,6 +65,31 @@ drop policy if exists "players delete admin" on public.players;
 create policy "players delete admin" on public.players
   for delete to authenticated using (public.is_admin());
 
+-- 账号绑定：登录用户认领同游戏ID的游客报名（owner_id 为空），本人已有绑定行则不认领
+create or replace function public.claim_player(p_game_id text)
+returns boolean
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid := auth.uid();
+  v_rows int;
+begin
+  if v_uid is null then
+    return false;
+  end if;
+  if exists (select 1 from public.players where owner_id = v_uid) then
+    return false;
+  end if;
+  update public.players
+     set owner_id = v_uid, updated_at = now()
+   where owner_id is null
+     and lower(trim(game_id)) = lower(trim(p_game_id));
+  get diagnostics v_rows = row_count;
+  return v_rows = 1;
+end;
+$$;
+revoke all on function public.claim_player(text) from public;
+grant execute on function public.claim_player(text) to authenticated;
+
 -- 管理员设置（zz 先用邮箱在官网登录一次，再在 Authentication > Users 找到自己的 user_id，
 -- 取消下面注释替换后单独运行；不要把邮箱/密码写进前端）：
 -- insert into public.admins (user_id) values ('替换成zz的user_id') on conflict do nothing;
