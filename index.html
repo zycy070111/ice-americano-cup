@@ -1,5 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三角洲冰美式杯 · 官网</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="冰美式杯">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0e13;color:#eef2f7}
 header{padding:28px 18px;background:radial-gradient(600px 300px at 80% 0,#5a3a12,transparent),#111722}
@@ -20,12 +28,14 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{bor
 .scroll{overflow-x:auto}.tag{display:inline-block;border:1px solid #f5b544;color:#f5b544;border-radius:99px;padding:1px 8px;font-size:12px;margin-right:6px}
 details{border-top:1px solid #263248;padding:10px 0}summary{cursor:pointer;font-weight:700;line-height:1.6}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text-decoration:none;border:1px solid #3a4a66;border-radius:99px;padding:5px 12px;font-size:13px}
-</style></head><body>
+#installBar{position:sticky;bottom:12px;z-index:9;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#1b2740;border:1px solid #f5b544;border-radius:14px;padding:12px 14px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#installBar p{margin:0;font-size:14px;line-height:1.5}</style></head><body>
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">不用注册，填完就能报名；注册登录后报名会自动绑定账号，游客报名后注册同游戏ID可自动认领。所有人可看选手名单；管理员可修改/删除全部选手。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">通缉值让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
+<div id="installBar" hidden><p><b>把冰美式杯放到桌面</b><br><span class="note" id="installText">像小程序一样点开就能报名看名单。</span></p><div class="row"><button id="installBtn" type="button">添加到桌面</button><button id="installClose" type="button" class="ghost">不用了</button></div></div>
 <section class="card" id="formCard"><h2 id="formTitle">快速报名（不用注册）</h2>
 <p class="note" id="formNote">填游戏ID、平台、段位、常用枪，点报名就进名单。先游客报名、后注册的：用同一台设备注册会自动认领；换了设备，登录后填同一个游戏ID保存，也会自动绑定。</p>
 <form id="f">
@@ -237,4 +247,28 @@ $('f').onsubmit=async e=>{
   resetForm();await loadPlayers();
 };
 init();
+</script>
+<script>
+// PWA：注册 service worker + 添加到桌面提示（安卓走安装弹窗，iPhone 引导分享菜单）
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+(function(){
+  const bar=document.getElementById('installBar'),btn=document.getElementById('installBtn'),
+        close=document.getElementById('installClose'),text=document.getElementById('installText');
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  if(standalone||localStorage.getItem('ice-install-dismissed'))return;
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;bar.hidden=false;});
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/i.test(ua)&&/Safari/i.test(ua)&&!/CriOS|FxiOS/i.test(ua)){
+    text.textContent='点浏览器下方「分享」按钮，再选「添加到主屏幕」。';
+    btn.textContent='知道了';bar.hidden=false;
+  }
+  btn.onclick=async()=>{
+    if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;
+      if(r&&r.outcome==='accepted')bar.hidden=true;}
+    else bar.hidden=true;
+  };
+  close.onclick=()=>{bar.hidden=true;localStorage.setItem('ice-install-dismissed','1');};
+  window.addEventListener('appinstalled',()=>{bar.hidden=true;});
+})();
 </script></body></html>
