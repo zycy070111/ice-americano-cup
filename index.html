@@ -77,7 +77,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
-<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。账号详情里能看到设备指纹：同一设备多个账号会标黄警告，同设备已有账号报名时新账号报不了名（家人共用手机可点「放行此设备」）；「封设备」后这台设备换邮箱也注册/报名不了，注销账号后指纹记录仍保留。</p>
+<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。账号详情里能看到设备指纹：同一设备多个账号会标黄警告，同设备已有账号报名时新账号报不了名（家人共用手机可点「放行此设备」）；「封设备」后这台设备换邮箱也注册/报名不了，注销账号后指纹记录保留作历史、但不计入重复拦截（要永久拦请先封设备再注销）。</p>
 <div id="acctList"></div>
 <h3>已封设备</h3><div id="bannedList"><p class="note">暂无已封设备。</p></div>
 <p class="note" id="acctHint"></p></section>
@@ -536,10 +536,11 @@ async function authAction(kind){
       const chk=await sb.rpc('check_device_status',{p_fingerprint:d.fingerprint,p_device_id:d.device_id});
       if(chk.error||!chk.data||typeof chk.data.duplicate_accounts!=='number'){
         setHint($('loginHint'),'设备校验暂时不可用，注册先暂停一下，稍后再试或找管理员。','err');return}
-      if(chk.data.banned){
+      const isSuperSignup=email.toLowerCase()===SUPER_EMAIL;
+      if(chk.data.banned&&!isSuperSignup){
         alert('乐乐 就你还想挑战权威？\n这台设备已被封禁，不能重复注册。');
         setHint($('loginHint'),'这台设备已被封禁，不能重复注册。如有疑问找管理员申诉。','err');return}
-      if(chk.data.duplicate_accounts>0&&!chk.data.whitelisted){
+      if(chk.data.duplicate_accounts>0&&!chk.data.whitelisted&&!isSuperSignup){
         alert('乐乐 就你还想挑战权威？\n这台设备已经注册过账号了，不能重复注册。用原来的账号登录吧。');
         setHint($('loginHint'),'这台设备已经注册过账号了，请用原来的账号登录；家人共用手机找管理员放行。','err');return}
     }
