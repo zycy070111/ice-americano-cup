@@ -534,10 +534,12 @@ async function authAction(kind){
       const d=await getDeviceInfo();
       meta={device_fingerprint:d.fingerprint,device_id:d.device_id,device_platform:d.platform,device_screen:d.screen};
       const chk=await sb.rpc('check_device_status',{p_fingerprint:d.fingerprint,p_device_id:d.device_id});
-      if(!chk.error&&chk.data&&chk.data.banned){
+      if(chk.error||!chk.data||typeof chk.data.duplicate_accounts!=='number'){
+        setHint($('loginHint'),'设备校验暂时不可用，注册先暂停一下，稍后再试或找管理员。','err');return}
+      if(chk.data.banned){
         alert('乐乐 就你还想挑战权威？\n这台设备已被封禁，不能重复注册。');
         setHint($('loginHint'),'这台设备已被封禁，不能重复注册。如有疑问找管理员申诉。','err');return}
-      if(!chk.error&&chk.data&&chk.data.duplicate_accounts>0&&!chk.data.whitelisted){
+      if(chk.data.duplicate_accounts>0&&!chk.data.whitelisted){
         alert('乐乐 就你还想挑战权威？\n这台设备已经注册过账号了，不能重复注册。用原来的账号登录吧。');
         setHint($('loginHint'),'这台设备已经注册过账号了，请用原来的账号登录；家人共用手机找管理员放行。','err');return}
     }
@@ -568,8 +570,9 @@ $('f').onsubmit=async e=>{
     setHint($('hint'),dup.owner_id?'这个游戏ID已经报名并绑定账号了，填错/要改找管理员。':'这个游戏ID已经游客报名了：注册登录后填同一个游戏ID保存即可认领绑定，或找管理员改。','err');return}
   if(!editing&&!mine&&!isAdmin){
     const st=await recordDevice(true);
-    if(st&&st.banned){setHint($('hint'),'这台设备已被封禁，不能报名。如有疑问找管理员申诉。','err');return}
-    if(st&&st.duplicate_players>0&&!st.whitelisted){
+    if(!st||typeof st.duplicate_players!=='number'){setHint($('hint'),'设备校验暂时不可用，报名先暂停一下，稍后再试或找管理员。','err');return}
+    if(st.banned){setHint($('hint'),'这台设备已被封禁，不能报名。如有疑问找管理员申诉。','err');return}
+    if(st.duplicate_players>0&&!st.whitelisted){
       alert('乐乐 就你还想挑战权威？\n这台设备已有其他账号报名，不能重复报名。');
       setHint($('hint'),'这台设备已有其他账号报名，不能重复报名。家人共用一台手机的，找管理员放行此设备。','err');return}
   }
