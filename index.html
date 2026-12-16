@@ -20,21 +20,12 @@ details{border-top:1px solid #263248;padding:10px 0}summary{cursor:pointer;font-
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text-decoration:none;border:1px solid #3a4a66;border-radius:99px;padding:5px 12px;font-size:13px}
 </style></head><body>
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
-<p class="note">所有人可看选手名单；登录选手只能填写/修改自己的信息；管理员可修改/删除全部选手。</p>
+<p class="note">不用注册，填完就能报名。所有人可看选手名单；管理员可修改/删除全部选手。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">通缉值让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
-<section class="card" id="loginCard"><h2>登录报名</h2>
-<p class="note">填邮箱和密码，第一次点注册，以后点登录。不用等邮件。</p>
-<label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-<label>密码<input id="password" type="password" autocomplete="current-password" placeholder="至少6位"></label>
-<div class="row"><button id="loginBtn" type="button">登录</button><button id="signupBtn" type="button" class="ghost">注册</button></div>
-<p class="note" id="loginHint"></p></section>
-
-<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
-<p class="note" id="listHint"></p></section>
-
-<section class="card" id="formCard" hidden><h2 id="formTitle">我的报名</h2>
+<section class="card" id="formCard"><h2 id="formTitle">快速报名（不用注册）</h2>
+<p class="note" id="formNote">填游戏ID、平台、段位、常用枪，点报名就进名单。改信息找管理员，或登录后改自己的。</p>
 <form id="f">
 <label>游戏ID<input name="game_id" required maxlength="30"></label>
 <label>平台<select name="platform"><option>手机</option><option>PC</option></select></label>
@@ -42,13 +33,23 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <label>自评档位<select name="tier"><option>S</option><option>A</option><option selected>B</option></select></label>
 <label>常用枪 / 干员<input name="loadout"></label>
 <label>参赛宣言<textarea name="motto" rows="2"></textarea></label>
-<div class="row"><button id="saveBtn">保存</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
+<div class="row"><button id="saveBtn">立即报名</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
 <p class="note" id="hint"></p></form></section>
 
+<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
+<p class="note" id="listHint"></p></section>
+
+<section class="card" id="loginCard"><h2>管理员 / 已注册选手登录</h2>
+<p class="note">报名不用登录。只有管理员改名单、或已注册选手改自己的信息时才需要登录。</p>
+<label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>密码<input id="password" type="password" autocomplete="current-password" placeholder="至少6位"></label>
+<div class="row"><button id="loginBtn" type="button">登录</button><button id="signupBtn" type="button" class="ghost">注册</button></div>
+<p class="note" id="loginHint"></p></section>
+
 <section class="card" id="signup"><h2>报名说明</h2>
-<ol><li>在上方用邮箱和密码注册（第一次点注册，以后点登录），不用等邮件。</li>
-<li>登录后填写游戏ID、平台、段位、自评档位、常用枪/干员和参赛宣言，点保存。</li>
-<li>保存后会出现在选手名单里；之后登录还能修改自己的信息，管理员可修改/删除全部选手。</li>
+<ol><li>不用注册、不用邮箱：在上方「快速报名」填游戏ID、平台、段位、自评档位、常用枪/干员，点立即报名。</li>
+<li>报名成功马上出现在选手名单里。</li>
+<li>填错了找管理员改；已注册选手登录后也能改自己的信息，管理员可修改/删除全部选手。</li>
 <li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
 <li>自评档位S/A/B按自己实力估就行，只用于战力校准和通缉值让分，管理员可私下微调。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
@@ -103,8 +104,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <section class="card" id="faq"><h2>常见问题</h2>
 <details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有通缉值让分和新锐组冠军，弱者也有目标。</p></details>
 <details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
-<details><summary>自评档位填错了怎么办？</summary><p class="note">登录后自己改，或找管理员微调；档位只用于校准让分。</p></details>
-<details><summary>报名后能改信息吗？</summary><p class="note">能，用注册的邮箱密码登录，改完保存即可；只能改自己的，管理员能改全部。</p></details>
+<details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；档位只用于校准让分。</p></details>
+<details><summary>报名后能改信息吗？</summary><p class="note">能，找管理员改；已注册选手登录后只能改自己的，管理员能改全部。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
 </main>
@@ -119,8 +120,9 @@ function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
 function canEdit(p){return !!user&&(isAdmin||p.owner_id===user.id)}
 function render(){
   $('count').textContent='（'+players.length+'人）';
-  $('who').textContent=!user?'访客模式：只能观看，登录后报名':(isAdmin?'管理员：可修改/删除所有选手':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
-  $('loginCard').hidden=!!user;$('formCard').hidden=!user;$('logout').hidden=!user;
+  $('who').textContent=!user?'访客模式：直接填表报名，不用注册':(isAdmin?'管理员：可修改/删除所有选手':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
+  $('loginCard').hidden=!!user;$('logout').hidden=!user;
+  if(!editing){$('formTitle').textContent=user?'我的报名':'快速报名（不用注册）';$('saveBtn').textContent=user?'保存':'立即报名'}
   $('list').innerHTML=players.map(p=>`<div class="player"><span class="badge">${esc(p.tier||'B')}档</span>
    <h3>${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</h3>
    <p class="note">${esc(p.platform)} · ${esc(p.rank||'段位未填')}<br>${esc(p.loadout||'')}<br>${esc(p.motto||'')}</p>
@@ -142,7 +144,7 @@ async function refreshAuth(){
 function startEdit(id){
   const p=players.find(x=>x.id===id);if(!p||!canEdit(p))return;editing=p;
   for(const k of['game_id','platform','rank','tier','loadout','motto'])$('f')[k].value=p[k]||(k==='tier'?'B':'手机');
-  $('formTitle').textContent=isAdmin&&p.owner_id!==user.id?'管理员编辑：'+p.game_id:'我的报名';
+  $('formTitle').textContent=isAdmin&&p.owner_id!==user.id?'管理员编辑：'+p.game_id:'我的报名';$('saveBtn').textContent='保存修改';
   $('cancelEdit').hidden=false;setHint($('hint'),'保存后只更新这一名选手。');
   $('formCard').scrollIntoView({behavior:'smooth'});
 }
@@ -153,7 +155,7 @@ async function delPlayer(id){
   if(error){alert('删除失败：'+error.message);return}
   if(editing?.id===id)resetForm();await loadPlayers();
 }
-function resetForm(){editing=null;$('f').reset();$('f').tier.value='B';$('formTitle').textContent='我的报名';$('cancelEdit').hidden=true}
+function resetForm(){editing=null;$('f').reset();$('f').tier.value='B';$('formTitle').textContent=user?'我的报名':'快速报名（不用注册）';$('saveBtn').textContent=user?'保存':'立即报名';$('cancelEdit').hidden=true}
 
 async function init(){
   const cfg=window.ICE_CUP_CONFIG||{};
@@ -179,18 +181,22 @@ $('signupBtn').onclick=()=>authAction('signup');
 $('logout').onclick=async()=>{await sb.auth.signOut();resetForm();await refreshAuth();await loadPlayers()};
 $('cancelEdit').onclick=resetForm;
 $('f').onsubmit=async e=>{
-  e.preventDefault();if(!user)return;
+  e.preventDefault();
   const d=Object.fromEntries(new FormData(e.target));
   d.game_id=d.game_id.trim();if(!d.game_id){setHint($('hint'),'游戏ID不能为空。','err');return}
+  if(!editing&&players.some(p=>p.game_id.trim().toLowerCase()===d.game_id.toLowerCase())){
+    setHint($('hint'),'这个游戏ID已经报名了，填错/要改找管理员。','err');return}
   $('saveBtn').disabled=true;let error;
   if(editing){
     ({error}=await sb.from('players').update({...d,updated_at:new Date().toISOString()}).eq('id',editing.id));
-  }else{
+  }else if(user){
     ({error}=await sb.from('players').upsert({owner_id:user.id,...d,updated_at:new Date().toISOString()},{onConflict:'owner_id'}));
+  }else{
+    ({error}=await sb.from('players').insert({...d}));
   }
   $('saveBtn').disabled=false;
   if(error){setHint($('hint'),'保存失败：'+error.message,'err');return}
-  setHint($('hint'),'已保存。','ok');resetForm();await loadPlayers();
+  setHint($('hint'),user||editing?'已保存。':'报名成功，已进名单！','ok');resetForm();await loadPlayers();
 };
 init();
 </script></body></html>
