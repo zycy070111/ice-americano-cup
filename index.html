@@ -13,10 +13,16 @@ input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8p
 button{background:#f5b544;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}
 button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .note{color:#9fb0c3;font-size:14px;line-height:1.6}.danger{background:#7a2730;color:#fff}.ok{color:#7ee2a0}.err{color:#ff9aa5}
+h2{margin-top:0}h3{margin:18px 0 8px}ul,ol{line-height:1.8;color:#dbe5f2;padding-left:22px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{border:1px solid #2a3850;padding:8px;text-align:left}th{background:#0f1622;color:#f5b544}
+.scroll{overflow-x:auto}.tag{display:inline-block;border:1px solid #f5b544;color:#f5b544;border-radius:99px;padding:1px 8px;font-size:12px;margin-right:6px}
+details{border-top:1px solid #263248;padding:10px 0}summary{cursor:pointer;font-weight:700;line-height:1.6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text-decoration:none;border:1px solid #3a4a66;border-radius:99px;padding:5px 12px;font-size:13px}
 </style></head><body>
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">所有人可看选手名单；登录选手只能填写/修改自己的信息；管理员可修改/删除全部选手。</p>
-<div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div></header>
+<div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
+<nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">通缉值让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
 <section class="card" id="loginCard"><h2>登录报名</h2>
 <p class="note">填邮箱和密码，第一次点注册，以后点登录。不用等邮件。</p>
@@ -39,7 +45,68 @@ button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{displ
 <div class="row"><button id="saveBtn">保存</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
 <p class="note" id="hint"></p></form></section>
 
-<section class="card"><h2>赛制</h2><p class="note">积分轮人人有场打 → 巅峰组 / 新锐组双冠军；强者带「通缉值」让分，弱者有翻盘点，不存在一轮游。</p></section>
+<section class="card" id="signup"><h2>报名说明</h2>
+<ol><li>在上方用邮箱和密码注册（第一次点注册，以后点登录），不用等邮件。</li>
+<li>登录后填写游戏ID、平台、段位、自评档位、常用枪/干员和参赛宣言，点保存。</li>
+<li>保存后会出现在选手名单里；之后登录还能修改自己的信息，管理员可修改/删除全部选手。</li>
+<li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
+<li>自评档位S/A/B按自己实力估就行，只用于战力校准和通缉值让分，管理员可私下微调。</li></ol>
+<p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
+
+<section class="card" id="rules"><h2>赛制规则</h2>
+<p><span class="tag">积分轮</span><span class="tag">双组淘汰</span><span class="tag">双冠军</span></p>
+<ul><li><b>积分轮（冰美式轮）共4轮</b>：每场7局4胜；赢的打赢的、输的打输的，实力接近的人越打越容易碰上。</li>
+<li>积分轮结束后，<b>前半进巅峰组、后半进新锐组</b>，两组分别打八强 → 半决赛 → 决赛，产生双冠军。</li>
+<li>每人至少打5场，不存在一轮游；积分相同先比胜小局数，再比对手分。</li>
+<li>淘汰赛同为7局4胜；决赛如需加长，由管理员赛前公布。</li></ul>
+<h3>装备与禁用</h3>
+<ul><li>头甲≤5级、子弹≤4级；禁针剂、禁备用甲。</li>
+<li>每场双方各禁1名干员、1把枪，禁完再开打。</li>
+<li>积分轮每轮换武器类别，最后一轮由低档位一方选类别。</li></ul>
+<h3>比赛规矩</h3>
+<ul><li>迟到10分钟判负；有事提前跟管理员说。</li>
+<li>掉线在首杀前可重开该小局；首杀后掉线，该小局照常结算。</li>
+<li>观战不报点、不指挥；比分以截图为准，打完把比分截图发管理员。</li>
+<li>故意放水、代打、开挂直接取消资格。</li></ul></section>
+
+<section class="card" id="wanted"><h2>通缉值让分</h2>
+<p class="note">强者带「通缉值」进场，弱者有翻盘点。让分按双方档位差计算：</p>
+<div class="scroll"><table><tr><th>档位差</th><th>弱方获胜条件</th><th>额外照顾</th></tr>
+<tr><td>同档</td><td>正常7局4胜</td><td>无</td></tr>
+<tr><td>差1档</td><td>赢3小局即胜</td><td>弱方选地图</td></tr>
+<tr><td>差2档</td><td>赢2小局即胜</td><td>弱方选图、多禁1名干员；强方头甲上限4级</td></tr></table></div>
+<ul><li><b>连胜通缉</b>：连胜2场后，下一场自选一个debuff：禁常用枪 / 头甲降1级 / 首回合不用大招。</li>
+<li>通缉值只影响让分，不影响积分排名；具体对阵的让分会在赛程表里标明。</li></ul></section>
+
+<section class="card" id="schedule"><h2>赛程安排表（模板）</h2>
+<p class="note">下面是赛程模板，报名截止后管理员会把真实对阵和时间填进来。预计一晚上打完，时间均为示意。</p>
+<h3>积分轮</h3>
+<div class="scroll"><table><tr><th>轮次</th><th>示意时间</th><th>对阵</th><th>武器类别</th><th>比分</th></tr>
+<tr><td>第1轮</td><td>19:00</td><td>待抽签</td><td>步枪</td><td>—</td></tr>
+<tr><td>第2轮</td><td>19:40</td><td>按第1轮胜负配对</td><td>冲锋枪</td><td>—</td></tr>
+<tr><td>第3轮</td><td>20:20</td><td>按积分配对</td><td>狙击/射手</td><td>—</td></tr>
+<tr><td>第4轮</td><td>21:00</td><td>按积分配对</td><td>低档位选</td><td>—</td></tr></table></div>
+<h3>双组淘汰</h3>
+<div class="scroll"><table><tr><th>阶段</th><th>巅峰组</th><th>新锐组</th><th>示意时间</th></tr>
+<tr><td>八强</td><td>积分前半 1v8、2v7、3v6、4v5</td><td>积分后半同样种子对阵</td><td>21:40</td></tr>
+<tr><td>半决赛</td><td>八强胜者对阵</td><td>八强胜者对阵</td><td>22:20</td></tr>
+<tr><td>决赛</td><td>巅峰组冠军战</td><td>新锐组冠军战</td><td>23:00</td></tr></table></div>
+<p class="note">人数不是16的倍数时，管理员会调整轮次/轮空，原则不变：人人有场打、双冠军。</p></section>
+
+<section class="card" id="prizes"><h2>奖项</h2>
+<ul><li><b>巅峰组冠军</b>、<b>新锐组冠军</b>：双冠军都有奖，不赢家通吃。</li>
+<li><b>黑马奖</b>：低档位打出最好成绩的选手。</li>
+<li><b>通缉王</b>：带着通缉值/debuff还赢得最多的选手。</li>
+<li><b>最佳翻盘</b>：让分局里逆转最漂亮的一场。</li></ul>
+<p class="note">具体奖品待定，定好后更新到这里并通知选手。</p></section>
+
+<section class="card" id="faq"><h2>常见问题</h2>
+<details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有通缉值让分和新锐组冠军，弱者也有目标。</p></details>
+<details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
+<details><summary>自评档位填错了怎么办？</summary><p class="note">登录后自己改，或找管理员微调；档位只用于校准让分。</p></details>
+<details><summary>报名后能改信息吗？</summary><p class="note">能，用注册的邮箱密码登录，改完保存即可；只能改自己的，管理员能改全部。</p></details>
+<details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
+<details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
 </main>
 <script src="config.js"></script>
 <script type="module">
