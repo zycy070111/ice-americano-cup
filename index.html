@@ -19,9 +19,10 @@ button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{displ
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div></header>
 <main>
 <section class="card" id="loginCard"><h2>登录报名</h2>
-<p class="note">填邮箱，点发送登录链接，去邮箱点链接就会自动回来登录。不用设密码，也不用填验证码。</p>
+<p class="note">填邮箱和密码，第一次点注册，以后点登录。不用等邮件。</p>
 <label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-<div class="row"><button id="sendCode" type="button">发送登录链接</button></div>
+<label>密码<input id="password" type="password" autocomplete="current-password" placeholder="至少6位"></label>
+<div class="row"><button id="loginBtn" type="button">登录</button><button id="signupBtn" type="button" class="ghost">注册</button></div>
 <p class="note" id="loginHint"></p></section>
 
 <section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
@@ -97,13 +98,17 @@ async function init(){
   await refreshAuth();await loadPlayers();
   sb.auth.onAuthStateChange(async()=>{await refreshAuth();await loadPlayers()});
 }
-$('sendCode').onclick=async()=>{
-  const email=$('email').value.trim();if(!email){setHint($('loginHint'),'先填邮箱。','err');return}
-  $('sendCode').disabled=true;
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:window.location.href.split('#')[0]}});
-  $('sendCode').disabled=false;
-  setHint($('loginHint'),error?'发送失败：'+error.message:'登录链接已发送，去邮箱点链接回来（也看看垃圾箱）。',error?'err':'ok');
-};
+async function authAction(kind){
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password){setHint($('loginHint'),'邮箱和密码都要填。','err');return}
+  if(password.length<6){setHint($('loginHint'),'密码至少6位。','err');return}
+  $('loginBtn').disabled=$('signupBtn').disabled=true;
+  const {error}=kind==='signup'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+  $('loginBtn').disabled=$('signupBtn').disabled=false;
+  setHint($('loginHint'),error?(kind==='signup'?'注册失败：':'登录失败：')+error.message:(kind==='signup'?'注册成功，已登录。':'登录成功。'),error?'err':'ok');
+}
+$('loginBtn').onclick=()=>authAction('login');
+$('signupBtn').onclick=()=>authAction('signup');
 $('logout').onclick=async()=>{await sb.auth.signOut();resetForm();await refreshAuth();await loadPlayers()};
 $('cancelEdit').onclick=resetForm;
 $('f').onsubmit=async e=>{
