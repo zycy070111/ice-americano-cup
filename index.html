@@ -75,7 +75,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <section class="card" id="rules"><h2>赛制规则</h2>
 <p><span class="tag">积分轮</span><span class="tag">双组淘汰</span><span class="tag">双冠军</span></p>
 <ul><li><b>地图只打航天基地</b>，不打其他地图。</li>
-<li><b>胜负结算</b>：打完全部小局仍无人达到所需胜局时，小局胜数多的一方获胜；若小局胜数相同（平局），评级低的一方获胜。</li>
+<li><b>胜负结算</b>：打完全部小局仍无人达到所需胜局时，小局胜数多的一方获胜；若小局胜数相同（平局），评级低的一方获胜；同级平局则加打1小局决胜。</li>
 <li><b>积分轮共4轮</b>（不用人人互打）：每轮按动态积分相近配对、不重复对手；13局制，强者恒7胜，弱者按等级差让分（见下）。</li>
 <li>以12人为例：4轮后按积分排名，<b>前6进巅峰组、后6进新锐组</b>，两组分别打淘汰赛（每组前2名轮空，3–6名先打进四强，再半决赛、决赛），产生双冠军。</li>
 <li>每人至少打5场，不存在一轮游；积分相同先比胜小局数，再比对手分。</li>
@@ -102,9 +102,9 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <div class="scroll"><table><tr><th>结果</th><th>积分变化</th></tr>
 <tr><td>赢同级</td><td>+2</td></tr>
 <tr><td>赢高1级 / 高2级 / 高3级</td><td>+3 / +4 / +5</td></tr>
-<tr><td>输同级</td><td>−1</td></tr>
-<tr><td>输给低1级 / 低2级</td><td>−2 / −3</td></tr>
-<tr><td>连赢2场</td><td>额外 +1（快速顶上去，没便宜占）</td></tr></table></div>
+<tr><td>输同级 / 输给高等级</td><td>−1</td></tr>
+<tr><td>输给低1级 / 低2级 / 低3级</td><td>−2 / −3 / −4</td></tr>
+<tr><td>连赢2场</td><td>只在达成第2连胜的那场额外 +1，第3连胜起不再额外加；输一场连胜清零、重新计数</td></tr></table></div>
 <ul><li>积分最低0分，不扣成负数；每场打完更新积分和等级，下一场按新等级配对、让分。</li>
 <li>管理员可根据真实实力微调初始分。</li></ul>
 <h3>让分（13局制，积分轮和淘汰赛都适用）</h3>
@@ -113,8 +113,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <tr><td>差1级</td><td>6胜</td><td>恒7胜</td><td>无（地图固定航天基地）</td></tr>
 <tr><td>差2级</td><td>5胜</td><td>恒7胜</td><td>弱方多禁1名干员；强方头甲上限4级</td></tr>
 <tr><td>差3级</td><td>4胜</td><td>恒7胜</td><td>弱方多禁1名干员；强方头甲上限4级</td></tr></table></div>
-<ul><li><b>未达所需胜局的结算</b>：打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜。</li>
-<li><b>连胜debuff</b>：连胜2场后，下一场自选一个debuff：禁常用枪 / 头甲降1级 / 首回合不用大招。</li>
+<ul><li><b>未达所需胜局的结算</b>：打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜；同级平局加打1小局决胜。</li>
+<li><b>连胜debuff</b>：只在达成第2连胜后的下一场带一次debuff，自选一个：禁常用枪 / 头甲降1级 / 首回合不用大招；第3连胜起不再重复触发，输一场连胜清零、重新计数（与连胜额外+1同一规则）。</li>
 <li>具体对阵的等级差、让分会在赛程表里标明。</li></ul></section>
 
 <section class="card" id="schedule"><h2>赛程安排表（12人模板）</h2>
@@ -142,7 +142,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <section class="card" id="faq"><h2>常见问题</h2>
 <details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有动态积分让分和新锐组冠军，弱者也有目标。</p></details>
 <details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
-<details><summary>打什么地图？平局怎么办？</summary><p class="note">只打航天基地，没有其他地图。打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜。</p></details>
+<details><summary>打什么地图？平局怎么办？</summary><p class="note">只打航天基地，没有其他地图。打完全部小局仍无人达到所需胜局时，非平局则小局胜数多的一方获胜；平局则评级低的一方获胜；同级平局加打1小局决胜。</p></details>
 <details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；自评只定初始积分，之后等级随战绩动态变，虚报低档位连赢也会很快被顶上去。</p></details>
 <details><summary>报名后能改信息吗？</summary><p class="note">能。先注册再报名，报名绑定账号后登录只能改自己的，管理员能改全部。</p></details>
 <details><summary>想注销账号怎么办？</summary><p class="note">找管理员注销：报名和登录账号会一起删掉，不可恢复，之后可用同一邮箱重新注册。</p></details>
