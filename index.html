@@ -14,8 +14,24 @@ header{padding:28px 18px;background:radial-gradient(600px 300px at 80% 0,#5a3a12
 h1{margin:0;font-size:34px}.sub{color:#f5b544;letter-spacing:.2em;font-size:13px}
 main{max-width:980px;margin:auto;padding:16px}
 .card{background:#151d2a;border:1px solid #263248;border-radius:14px;padding:16px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .player{background:#0f1622;border:1px solid #2a3850;border-radius:12px;padding:14px}
+.player.compact{padding:10px 11px;min-width:0}
+.player.compact summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:5px;min-width:0}
+.player.compact summary::-webkit-details-marker{display:none}
+.pname{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{color:#9fb0c3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chev{color:#f5b544;font-size:12px;flex:none}
+.player.compact[open] .chev{transform:rotate(180deg)}
+.pdetail{border-top:1px solid #263248;margin-top:9px;padding-top:9px}
+.pdetail .note{margin:6px 0;overflow-wrap:anywhere}
+.pdetail button{padding:7px 10px;font-size:13px}
+.acct{padding:10px 12px;margin:8px 0}
+.acct summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0}
+.acct summary::-webkit-details-marker{display:none}
+.acct .amail{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.acct[open] .chev{transform:rotate(180deg)}
 .badge{display:inline-block;background:#f5b544;color:#111;border-radius:99px;padding:2px 9px;font-weight:700;font-size:12px}
 .bound{display:inline-block;border:1px solid #7ee2a0;color:#7ee2a0;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 .unbound{display:inline-block;border:1px solid #5a6b84;color:#9fb0c3;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
@@ -238,11 +254,11 @@ function render(){
   $('loginCard').hidden=!!user;$('logout').hidden=!user;
   if(!editing){$('formTitle').textContent=user?'我的报名':'报名（先注册）';$('saveBtn').textContent=user?'保存报名':'先注册再报名'}
   document.querySelectorAll('#f input,#f select,#f textarea').forEach(el=>el.disabled=!user&&!editing);
-  $('list').innerHTML=players.map(p=>`<div class="player"><span class="badge">${esc(p.tier||'B')}档</span>${p.owner_id?'<span class="bound">已绑定账号</span>':'<span class="unbound">游客报名</span>'}
-   <h3>${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</h3>
-   <p class="note">${esc(p.platform)} · ${esc(p.rank||'段位未填')}<br>${esc(p.loadout||'')}<br>${esc(p.motto||'')}</p>
+  $('list').innerHTML=players.map(p=>`<details class="player compact"><summary><span class="ptop"><span class="badge">${esc(p.tier||'B')}档</span><span class="chev">▾</span></span><b class="pname">${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</b><span class="pmeta">${esc(p.platform)} · ${esc(p.rank||'段位未填')}</span></summary>
+   <div class="pdetail">${p.owner_id?'<span class="bound">已绑定账号</span>':'<span class="unbound">游客报名</span>'}
+   <p class="note">${esc(p.loadout||'常用枪/干员未填')}${p.motto?'<br>'+esc(p.motto):''}</p>
    ${canEdit(p)?`<div class="row"><button class="ghost" data-edit="${p.id}">编辑</button>${isAdmin?`<button class="danger" data-del="${p.id}">删除报名</button>${p.owner_id&&p.owner_id!==user.id?`<button class="danger" data-delacct="${p.id}">注销账号</button>`:''}`:''}</div>`:''}
-   </div>`).join('')||'<p class="note">暂无选手，第一个报名吧。</p>';
+   </div></details>`).join('')||'<p class="note">暂无选手，第一个报名吧。</p>';
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPlayer(b.dataset.del));
   document.querySelectorAll('[data-delacct]').forEach(b=>b.onclick=()=>delPlayerAccount(b.dataset.delacct));
@@ -252,11 +268,11 @@ function renderAccounts(){
   $('adminCard').hidden=!isAdmin;
   if(!isAdmin)return;
   $('acctCount').textContent='（'+accounts.length+'个账号）';
-  $('acctList').innerHTML=accounts.map(a=>`<div class="player" style="margin:8px 0">
-   <b>${esc(a.email||'（无邮箱）')}</b>${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
+  $('acctList').innerHTML=accounts.map(a=>`<details class="player acct"><summary><span class="amail">${esc(a.email||'（无邮箱）')}</span><span class="chev">▾</span></summary>
+   <div class="pdetail">${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}
    <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}</p>
-   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div>
-   </div>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
+   <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
+   </details>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
   document.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>delAccount(b.dataset.deluser));
   document.querySelectorAll('[data-makeadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.makeadmin,true));
   document.querySelectorAll('[data-unadmin]').forEach(b=>b.onclick=()=>setAdmin(b.dataset.unadmin,false));
@@ -347,7 +363,8 @@ async function setAdmin(userId,make){
   if(!isSuper)return;const a=accounts.find(x=>x.user_id===userId);
   const label=a?(a.game_id?a.game_id+'（'+(a.email||'')+'）':(a.email||userId)):userId;
   if(!confirm(make?'把「'+label+'」设为管理员？他能改/删全部选手、注销账号，但不能设置管理员。':'取消「'+label+'」的管理员？账号和报名保留。'))return;
-  const {error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_make_admin:make});
+  let {error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_is_super_admin:make});
+  if(error&&rpcMissing(error)){({error}=await sb.rpc('super_set_admin',{p_user_id:userId,p_make_admin:make}));}
   if(error){alert(rpcMissing(error)?'设置管理员还没开通：需先在 Supabase SQL Editor 运行 super-admin-migration.sql。':'操作失败：'+error.message);return}
   await loadAccounts();alert(make?'已设为管理员。':'已取消管理员。');
 }
