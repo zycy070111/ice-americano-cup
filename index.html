@@ -176,22 +176,24 @@ function createClient(url,key){
     onAuthStateChange(cb){listeners.push(cb);return {data:{subscription:{unsubscribe(){}}}} }
   };
   function from(table){
-    const q={_order:null,_eq:null,
+    // 惰性 thenable 查询：update()/delete() 后还能继续 .eq()，await 时才真正发 fetch
+    // （之前 update 直接返回 Promise，再 .eq 就报 "eq is not a function"，管理员编辑保存不了）
+    const q={_order:null,_eq:null,_method:'GET',_body:null,_headers:null,_params:'',
       select(){return q},
       order(col,o){q._order=col+'.'+(o&&o.ascending===false?'desc':'asc');return q},
       eq(col,val){q._eq=col+'=eq.'+encodeURIComponent(val);return q},
-      async _run(method,body,headers,params){
+      update(body){q._method='PATCH';q._body=body;q._headers={'Prefer':'return=representation'};return q},
+      delete(){q._method='DELETE';q._body=null;q._headers={'Prefer':'return=representation'};return q},
+      upsert(body,o){q._method='POST';q._body=body;q._headers={'Prefer':'resolution=merge-duplicates,return=representation'};q._params=o&&o.onConflict?'on_conflict='+o.onConflict:'';return q},
+      async _run(){
         let path='/rest/v1/'+table+'?select=*';
         if(q._order)path+='&order='+q._order;
         if(q._eq)path+='&'+q._eq;
-        if(params)path+='&'+params;
-        try{const d=await req(path,{method,body,headers});return {data:d,error:null}}
+        if(q._params)path+='&'+q._params;
+        try{const d=await req(path,{method:q._method,body:q._body,headers:q._headers});return {data:d,error:null}}
         catch(e){return {data:null,error:e}}
       },
-      then(resolve,reject){return q._run('GET').then(resolve,reject)},
-      update(body){return q._run('PATCH',body,{'Prefer':'return=representation'})},
-      delete(){return q._run('DELETE',null,{'Prefer':'return=representation'})},
-      upsert(body,o){return q._run('POST',body,{'Prefer':'resolution=merge-duplicates,return=representation'},o&&o.onConflict?'on_conflict='+o.onConflict:'')}
+      then(resolve,reject){return q._run().then(resolve,reject)}
     };
     return q;
   }
