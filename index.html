@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角洲冰美式杯 · 官网</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0e13;color:#eef2f7}
+header{padding:28px 18px;background:radial-gradient(600px 300px at 80% 0,#5a3a12,transparent),#111722}
+h1{margin:0;font-size:34px}.sub{color:#f5b544;letter-spacing:.2em;font-size:13px}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:#151d2a;border:1px solid #263248;border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.player{background:#0f1622;border:1px solid #2a3850;border-radius:12px;padding:14px}
+.badge{display:inline-block;background:#f5b544;color:#111;border-radius:99px;padding:2px 9px;font-weight:700;font-size:12px}
+input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #33445f;background:#0b111b;color:#fff}
+button{background:#f5b544;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{color:#9fb0c3;font-size:14px;line-height:1.6}.danger{background:#7a2730;color:#fff}.ok{color:#7ee2a0}.err{color:#ff9aa5}
+</style></head><body>
+<header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
+<p class="note">所有人可看选手名单；登录选手只能填写/修改自己的信息；管理员可修改/删除全部选手。</p>
+<div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div></header>
+<main>
+<section class="card" id="loginCard"><h2>登录报名</h2>
+<p class="note">填邮箱，点发送验证码，再把邮件里的 6 位验证码填回来。不用设密码。</p>
+<label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<div class="row"><button id="sendCode" type="button">发送验证码</button></div>
+<label>验证码<input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位数字"></label>
+<div class="row"><button id="verify" type="button">登录</button></div>
+<p class="note" id="loginHint"></p></section>
+
+<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
+<p class="note" id="listHint"></p></section>
+
+<section class="card" id="formCard" hidden><h2 id="formTitle">我的报名</h2>
+<form id="f">
+<label>游戏ID<input name="game_id" required maxlength="30"></label>
+<label>平台<select name="platform"><option>手机</option><option>PC</option></select></label>
+<label>段位<input name="rank" placeholder="如：钻石 / 黑鹰"></label>
+<label>自评档位<select name="tier"><option>S</option><option>A</option><option selected>B</option></select></label>
+<label>常用枪 / 干员<input name="loadout"></label>
+<label>参赛宣言<textarea name="motto" rows="2"></textarea></label>
+<div class="row"><button id="saveBtn">保存</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
+<p class="note" id="hint"></p></form></section>
+
+<section class="card"><h2>赛制</h2><p class="note">积分轮人人有场打 → 巅峰组 / 新锐组双冠军；强者带「通缉值」让分，弱者有翻盘点，不存在一轮游。</p></section>
+</main>
+<script src="config.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null,user=null,isAdmin=false,players=[],editing=null;
+
+function setHint(el,msg,cls=''){el.textContent=msg;el.className='note '+cls}
+function canEdit(p){return !!user&&(isAdmin||p.owner_id===user.id)}
+function render(){
+  $('count').textContent='（'+players.length+'人）';
+  $('who').textContent=!user?'访客模式：只能观看，登录后报名':(isAdmin?'管理员：可修改/删除所有选手':'已登录：只能修改自己的报名')+(user.email?' · '+user.email:'');
+  $('loginCard').hidden=!!user;$('formCard').hidden=!user;$('logout').hidden=!user;
+  $('list').innerHTML=players.map(p=>`<div class="player"><span class="badge">${esc(p.tier||'B')}档</span>
+   <h3>${esc(p.game_id)}${user&&p.owner_id===user.id?'（我）':''}</h3>
+   <p class="note">${esc(p.platform)} · ${esc(p.rank||'段位未填')}<br>${esc(p.loadout||'')}<br>${esc(p.motto||'')}</p>
+   ${canEdit(p)?`<div class="row"><button class="ghost" data-edit="${p.id}">编辑</button>${isAdmin?`<button class="danger" data-del="${p.id}">删除</button>`:''}</div>`:''}
+   </div>`).join('')||'<p class="note">暂无选手，第一个报名吧。</p>';
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPlayer(b.dataset.del));
+}
+async function loadPlayers(){
+  const {data,error}=await sb.from('players').select('*').order('created_at',{ascending:true});
+  if(error){setHint($('listHint'),'名单读取失败：'+error.message,'err');return}
+  players=data||[];setHint($('listHint'),'');render();
+}
+async function refreshAuth(){
+  const {data}=await sb.auth.getSession();user=data.session?.user||null;isAdmin=false;
+  if(user){const {data:adm,error}=await sb.rpc('is_admin');if(!error)isAdmin=!!adm;}
+  render();
+}
+function startEdit(id){
+  const p=players.find(x=>x.id===id);if(!p||!canEdit(p))return;editing=p;
+  for(const k of['game_id','platform','rank','tier','loadout','motto'])$('f')[k].value=p[k]||(k==='tier'?'B':'手机');
+  $('formTitle').textContent=isAdmin&&p.owner_id!==user.id?'管理员编辑：'+p.game_id:'我的报名';
+  $('cancelEdit').hidden=false;setHint($('hint'),'保存后只更新这一名选手。');
+  $('formCard').scrollIntoView({behavior:'smooth'});
+}
+async function delPlayer(id){
+  if(!isAdmin)return;const p=players.find(x=>x.id===id);
+  if(!confirm('删除选手「'+(p?.game_id||'')+'」？'))return;
+  const {error}=await sb.from('players').delete().eq('id',id);
+  if(error){alert('删除失败：'+error.message);return}
+  if(editing?.id===id)resetForm();await loadPlayers();
+}
+function resetForm(){editing=null;$('f').reset();$('f').tier.value='B';$('formTitle').textContent='我的报名';$('cancelEdit').hidden=true}
+
+async function init(){
+  const cfg=window.ICE_CUP_CONFIG||{};
+  if(!cfg.supabaseUrl||!cfg.supabasePublishableKey||cfg.supabasePublishableKey.includes('REPLACE')){
+    setHint($('who'),'官网配置未完成：缺少 Supabase publishable key。','err');
+    setHint($('listHint'),'配置完成后这里会显示真实选手名单。','err');return;
+  }
+  sb=createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+  await refreshAuth();await loadPlayers();
+  sb.auth.onAuthStateChange(async()=>{await refreshAuth();await loadPlayers()});
+}
+$('sendCode').onclick=async()=>{
+  const email=$('email').value.trim();if(!email){setHint($('loginHint'),'先填邮箱。','err');return}
+  $('sendCode').disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  $('sendCode').disabled=false;
+  setHint($('loginHint'),error?'发送失败：'+error.message:'验证码已发送，去邮箱看一下（也看看垃圾箱）。',error?'err':'ok');
+};
+$('verify').onclick=async()=>{
+  const email=$('email').value.trim(),token=$('code').value.trim();
+  if(!email||!token){setHint($('loginHint'),'邮箱和验证码都要填。','err');return}
+  const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+  setHint($('loginHint'),error?'登录失败：'+error.message:'登录成功。',error?'err':'ok');
+  if(!error){await refreshAuth();await loadPlayers()}
+};
+$('logout').onclick=async()=>{await sb.auth.signOut();resetForm();await refreshAuth();await loadPlayers()};
+$('cancelEdit').onclick=resetForm;
+$('f').onsubmit=async e=>{
+  e.preventDefault();if(!user)return;
+  const d=Object.fromEntries(new FormData(e.target));
+  d.game_id=d.game_id.trim();if(!d.game_id){setHint($('hint'),'游戏ID不能为空。','err');return}
+  $('saveBtn').disabled=true;let error;
+  if(editing){
+    ({error}=await sb.from('players').update({...d,updated_at:new Date().toISOString()}).eq('id',editing.id));
+  }else{
+    ({error}=await sb.from('players').upsert({owner_id:user.id,...d,updated_at:new Date().toISOString()},{onConflict:'owner_id'}));
+  }
+  $('saveBtn').disabled=false;
+  if(error){setHint($('hint'),'保存失败：'+error.message,'err');return}
+  setHint($('hint'),'已保存。','ok');resetForm();await loadPlayers();
+};
+init();
+</script></body></html>
