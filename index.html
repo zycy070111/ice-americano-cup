@@ -19,11 +19,9 @@ button.ghost{background:#22314a;color:#fff}button:disabled{opacity:.5}.row{displ
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div></header>
 <main>
 <section class="card" id="loginCard"><h2>登录报名</h2>
-<p class="note">填邮箱，点发送验证码，再把邮件里的 6 位验证码填回来。不用设密码。</p>
+<p class="note">填邮箱，点发送登录链接，去邮箱点链接就会自动回来登录。不用设密码，也不用填验证码。</p>
 <label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-<div class="row"><button id="sendCode" type="button">发送验证码</button></div>
-<label>验证码<input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位数字"></label>
-<div class="row"><button id="verify" type="button">登录</button></div>
+<div class="row"><button id="sendCode" type="button">发送登录链接</button></div>
 <p class="note" id="loginHint"></p></section>
 
 <section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
@@ -102,16 +100,9 @@ async function init(){
 $('sendCode').onclick=async()=>{
   const email=$('email').value.trim();if(!email){setHint($('loginHint'),'先填邮箱。','err');return}
   $('sendCode').disabled=true;
-  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:window.location.href.split('#')[0]}});
   $('sendCode').disabled=false;
-  setHint($('loginHint'),error?'发送失败：'+error.message:'验证码已发送，去邮箱看一下（也看看垃圾箱）。',error?'err':'ok');
-};
-$('verify').onclick=async()=>{
-  const email=$('email').value.trim(),token=$('code').value.trim();
-  if(!email||!token){setHint($('loginHint'),'邮箱和验证码都要填。','err');return}
-  const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
-  setHint($('loginHint'),error?'登录失败：'+error.message:'登录成功。',error?'err':'ok');
-  if(!error){await refreshAuth();await loadPlayers()}
+  setHint($('loginHint'),error?'发送失败：'+error.message:'登录链接已发送，去邮箱点链接回来（也看看垃圾箱）。',error?'err':'ok');
 };
 $('logout').onclick=async()=>{await sb.auth.signOut();resetForm();await refreshAuth();await loadPlayers()};
 $('cancelEdit').onclick=resetForm;
