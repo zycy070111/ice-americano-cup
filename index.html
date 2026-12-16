@@ -33,7 +33,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除全部选手，并可注销选手账号。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
-<nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">通缉值让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
+<nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">动态积分·让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
 <main>
 <div id="installBar" hidden><p><b>把冰美式杯放到桌面</b><br><span class="note" id="installText">像小程序一样点开就能报名看名单。</span></p><div class="row"><button id="installBtn" type="button">添加到桌面</button><button id="installClose" type="button" class="ghost">不用了</button></div></div>
 <section class="card" id="loginCard"><h2>先注册 / 登录</h2>
@@ -49,7 +49,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <label>游戏ID<input name="game_id" required maxlength="30"></label>
 <label>平台<select name="platform"><option>手机</option><option>PC</option></select></label>
 <label>段位<input name="rank" placeholder="如：钻石 / 黑鹰"></label>
-<label>自评档位<select name="tier"><option>S</option><option>A</option><option selected>B</option></select></label>
+<label>自评档位<select name="tier"><option>S</option><option>A</option><option selected>B</option><option>C</option></select></label>
 <label>常用枪 / 干员<input name="loadout"></label>
 <label>参赛宣言<textarea name="motto" rows="2"></textarea></label>
 <div class="row"><button id="saveBtn">立即报名</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
@@ -69,60 +69,77 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <li>报名成功马上出现在选手名单里，并绑定你的账号，登录后只能改自己的。</li>
 <li>填错了找管理员改；已绑定账号的选手登录后只能改自己的信息，管理员可修改/删除全部选手。</li>
 <li>手机和PC同平台对阵，不混打；报名时平台别填错。</li>
-<li>自评档位S/A/B按自己实力估就行，只用于战力校准和通缉值让分，管理员可私下微调。</li></ol>
+<li>自评档位S/A/B/C按自己实力估就行，只定初始积分（S=6、A=4、B=2、C=0），之后等级随动态积分变，虚报也占不到便宜；管理员可私下微调。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
 
 <section class="card" id="rules"><h2>赛制规则</h2>
 <p><span class="tag">积分轮</span><span class="tag">双组淘汰</span><span class="tag">双冠军</span></p>
-<ul><li><b>积分轮（冰美式轮）共4轮</b>：每场7局4胜；赢的打赢的、输的打输的，实力接近的人越打越容易碰上。</li>
-<li>积分轮结束后，<b>前半进巅峰组、后半进新锐组</b>，两组分别打八强 → 半决赛 → 决赛，产生双冠军。</li>
+<ul><li><b>积分轮共4轮</b>（不用人人互打）：每轮按动态积分相近配对、不重复对手；13局制，强者恒7胜，弱者按等级差让分（见下）。</li>
+<li>以12人为例：4轮后按积分排名，<b>前6进巅峰组、后6进新锐组</b>，两组分别打淘汰赛（每组前2名轮空，3–6名先打进四强，再半决赛、决赛），产生双冠军。</li>
 <li>每人至少打5场，不存在一轮游；积分相同先比胜小局数，再比对手分。</li>
-<li>淘汰赛同为7局4胜；决赛如需加长，由管理员赛前公布。</li></ul>
+<li><b>淘汰赛同样带让分和debuff</b>，按当时的动态等级算；决赛如需加长，由管理员赛前公布。</li></ul>
 <h3>装备与禁用</h3>
 <ul><li>头甲≤5级、子弹≤4级；禁针剂、禁备用甲。</li>
 <li>每场双方各禁1名干员、1把枪，禁完再开打。</li>
-<li>积分轮每轮换武器类别，最后一轮由低档位一方选类别。</li></ul>
+<li>积分轮每轮换武器类别，最后一轮由低等级一方选类别。</li></ul>
 <h3>比赛规矩</h3>
 <ul><li>迟到10分钟判负；有事提前跟管理员说。</li>
 <li>掉线在首杀前可重开该小局；首杀后掉线，该小局照常结算。</li>
 <li>观战不报点、不指挥；比分以截图为准，打完把比分截图发管理员。</li>
 <li>故意放水、代打、开挂直接取消资格。</li></ul></section>
 
-<section class="card" id="wanted"><h2>通缉值让分</h2>
-<p class="note">强者带「通缉值」进场，弱者有翻盘点。让分按双方档位差计算：</p>
-<div class="scroll"><table><tr><th>档位差</th><th>弱方获胜条件</th><th>额外照顾</th></tr>
-<tr><td>同档</td><td>正常7局4胜</td><td>无</td></tr>
-<tr><td>差1档</td><td>赢3小局即胜</td><td>弱方选地图</td></tr>
-<tr><td>差2档</td><td>赢2小局即胜</td><td>弱方选图、多禁1名干员；强方头甲上限4级</td></tr></table></div>
-<ul><li><b>连胜通缉</b>：连胜2场后，下一场自选一个debuff：禁常用枪 / 头甲降1级 / 首回合不用大招。</li>
-<li>通缉值只影响让分，不影响积分排名；具体对阵的让分会在赛程表里标明。</li></ul></section>
+<section class="card" id="wanted"><h2>动态积分 · 等级 · 让分</h2>
+<p class="note">防虚报、防炸鱼：自评只定初始分，之后全看战绩。赢强者加得多，赢弱者加得少，炸鱼连赢几场就被顶上去。</p>
+<h3>初始分与动态等级</h3>
+<div class="scroll"><table><tr><th>自评档位</th><th>初始积分</th><th>动态等级（按当前积分）</th></tr>
+<tr><td>S</td><td>6分</td><td>6分及以上 = S级</td></tr>
+<tr><td>A</td><td>4分</td><td>4–5分 = A级</td></tr>
+<tr><td>B</td><td>2分</td><td>2–3分 = B级</td></tr>
+<tr><td>C</td><td>0分</td><td>0–1分 = C级</td></tr></table></div>
+<h3>每场加减分</h3>
+<div class="scroll"><table><tr><th>结果</th><th>积分变化</th></tr>
+<tr><td>赢同级</td><td>+2</td></tr>
+<tr><td>赢高1级 / 高2级 / 高3级</td><td>+3 / +4 / +5</td></tr>
+<tr><td>输同级</td><td>−1</td></tr>
+<tr><td>输给低1级 / 低2级</td><td>−2 / −3</td></tr>
+<tr><td>连赢2场</td><td>额外 +1（快速顶上去，没便宜占）</td></tr></table></div>
+<ul><li>积分最低0分，不扣成负数；每场打完更新积分和等级，下一场按新等级配对、让分。</li>
+<li>管理员可根据真实实力微调初始分。</li></ul>
+<h3>让分（13局制，积分轮和淘汰赛都适用）</h3>
+<div class="scroll"><table><tr><th>等级差</th><th>弱方获胜条件</th><th>强方</th><th>额外照顾 / debuff</th></tr>
+<tr><td>同级</td><td>7胜</td><td>7胜</td><td>无</td></tr>
+<tr><td>差1级</td><td>6胜</td><td>恒7胜</td><td>弱方选地图</td></tr>
+<tr><td>差2级</td><td>5胜</td><td>恒7胜</td><td>弱方选图、多禁1名干员；强方头甲上限4级</td></tr>
+<tr><td>差3级</td><td>4胜</td><td>恒7胜</td><td>弱方选图、多禁1名干员；强方头甲上限4级</td></tr></table></div>
+<ul><li><b>连胜debuff</b>：连胜2场后，下一场自选一个debuff：禁常用枪 / 头甲降1级 / 首回合不用大招。</li>
+<li>具体对阵的等级差、让分会在赛程表里标明。</li></ul></section>
 
-<section class="card" id="schedule"><h2>赛程安排表（模板）</h2>
-<p class="note">下面是赛程模板，报名截止后管理员会把真实对阵和时间填进来。预计一晚上打完，时间均为示意。</p>
-<h3>积分轮</h3>
+<section class="card" id="schedule"><h2>赛程安排表（12人模板）</h2>
+<p class="note">下面按12人排：积分轮4轮（相近积分配对、不重复对手）→ 前6巅峰组、后6新锐组双组淘汰。报名截止后管理员把真实对阵和时间填进来，预计一晚上约2.5小时打完，时间均为示意。</p>
+<h3>积分轮（4轮）</h3>
 <div class="scroll"><table><tr><th>轮次</th><th>示意时间</th><th>对阵</th><th>武器类别</th><th>比分</th></tr>
-<tr><td>第1轮</td><td>19:00</td><td>待抽签</td><td>步枪</td><td>—</td></tr>
-<tr><td>第2轮</td><td>19:40</td><td>按第1轮胜负配对</td><td>冲锋枪</td><td>—</td></tr>
-<tr><td>第3轮</td><td>20:20</td><td>按积分配对</td><td>狙击/射手</td><td>—</td></tr>
-<tr><td>第4轮</td><td>21:00</td><td>按积分配对</td><td>低档位选</td><td>—</td></tr></table></div>
-<h3>双组淘汰</h3>
-<div class="scroll"><table><tr><th>阶段</th><th>巅峰组</th><th>新锐组</th><th>示意时间</th></tr>
-<tr><td>八强</td><td>积分前半 1v8、2v7、3v6、4v5</td><td>积分后半同样种子对阵</td><td>21:40</td></tr>
-<tr><td>半决赛</td><td>八强胜者对阵</td><td>八强胜者对阵</td><td>22:20</td></tr>
+<tr><td>第1轮</td><td>19:00</td><td>按初始积分相近配对</td><td>步枪</td><td>—</td></tr>
+<tr><td>第2轮</td><td>19:40</td><td>按更新后积分相近配对</td><td>冲锋枪</td><td>—</td></tr>
+<tr><td>第3轮</td><td>20:20</td><td>按积分配对，不重复对手</td><td>狙击/射手</td><td>—</td></tr>
+<tr><td>第4轮</td><td>21:00</td><td>按积分配对，不重复对手</td><td>低等级选</td><td>—</td></tr></table></div>
+<h3>双组淘汰（前6巅峰组 / 后6新锐组，淘汰赛也让分+debuff）</h3>
+<div class="scroll"><table><tr><th>阶段</th><th>巅峰组（积分1–6）</th><th>新锐组（积分7–12）</th><th>示意时间</th></tr>
+<tr><td>进四强</td><td>3v6、4v5（1、2名轮空）</td><td>9v12、10v11（7、8名轮空）</td><td>21:40</td></tr>
+<tr><td>半决赛</td><td>1名 vs 4/5胜者，2名 vs 3/6胜者</td><td>7名 vs 10/11胜者，8名 vs 9/12胜者</td><td>22:20</td></tr>
 <tr><td>决赛</td><td>巅峰组冠军战</td><td>新锐组冠军战</td><td>23:00</td></tr></table></div>
-<p class="note">人数不是16的倍数时，管理员会调整轮次/轮空，原则不变：人人有场打、双冠军。</p></section>
+<p class="note">人数不是12人时，管理员会按同样原则调整分组/轮空：积分轮4轮、人人至少5场、双冠军。</p></section>
 
 <section class="card" id="prizes"><h2>奖项</h2>
 <ul><li><b>巅峰组冠军</b>、<b>新锐组冠军</b>：双冠军都有奖，不赢家通吃。</li>
 <li><b>黑马奖</b>：低档位打出最好成绩的选手。</li>
-<li><b>通缉王</b>：带着通缉值/debuff还赢得最多的选手。</li>
+<li><b>通缉王</b>：带着连胜debuff还赢得最多的选手。</li>
 <li><b>最佳翻盘</b>：让分局里逆转最漂亮的一场。</li></ul>
 <p class="note">具体奖品待定，定好后更新到这里并通知选手。</p></section>
 
 <section class="card" id="faq"><h2>常见问题</h2>
-<details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有通缉值让分和新锐组冠军，弱者也有目标。</p></details>
+<details><summary>实力差很多，会不会被虐？</summary><p class="note">不会一轮游：积分轮输了会碰到同样输的人，还有动态积分让分和新锐组冠军，弱者也有目标。</p></details>
 <details><summary>手机和PC能一起打吗？</summary><p class="note">同平台对阵，不混打；报名时选对平台。</p></details>
-<details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；档位只用于校准让分。</p></details>
+<details><summary>自评档位填错了怎么办？</summary><p class="note">找管理员微调，或已注册选手登录后自己改；自评只定初始积分，之后等级随战绩动态变，虚报低档位连赢也会很快被顶上去。</p></details>
 <details><summary>报名后能改信息吗？</summary><p class="note">能。先注册再报名，报名绑定账号后登录只能改自己的，管理员能改全部。</p></details>
 <details><summary>想注销账号怎么办？</summary><p class="note">找管理员注销：报名和登录账号会一起删掉，不可恢复，之后可用同一邮箱重新注册。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
