@@ -47,8 +47,36 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{bor
 details{border-top:1px solid #263248;padding:10px 0}summary{cursor:pointer;font-weight:700;line-height:1.6}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text-decoration:none;border:1px solid #3a4a66;border-radius:99px;padding:5px 12px;font-size:13px}
 #installBar{position:sticky;bottom:12px;z-index:9;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#1b2740;border:1px solid #f5b544;border-radius:14px;padding:12px 14px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-#installBar p{margin:0;font-size:14px;line-height:1.5}</style></head><body>
-<header><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
+#installBar p{margin:0;font-size:14px;line-height:1.5}
+/* ===== 2026-12-21 动效优化：Hover.dev / Paper Shaders / Evil Charts 理念，全部本地实现 ===== */
+header{position:relative;overflow:hidden;isolation:isolate}
+#shaderBg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+header .sub,header h1,header .note,header .row,header nav{position:relative}
+h1{text-shadow:0 2px 24px rgba(245,181,84,.25)}
+button,nav a{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+button::after,nav a::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+@media(hover:hover){
+ button:not(:disabled):hover,nav a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,181,84,.28)}
+ button:not(:disabled):hover::after,nav a:hover::after{transform:translateX(120%)}
+ nav a:hover{background:#f5b544;color:#111;border-color:#f5b544}
+ .card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+ .card:hover{border-color:#3a4f73;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+ .player{transition:transform .18s ease,border-color .18s ease}
+ .player:hover{transform:translateY(-2px);border-color:#f5b544}
+}
+button:active,nav a:active{transform:translateY(0) scale(.98)}
+button:focus-visible,nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #f5b544;outline-offset:2px}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{border-color:#f5b544;box-shadow:0 0 0 3px rgba(245,181,84,.18);outline:none}
+#tierChart{margin:4px 0 14px;padding:12px;background:#0f1622;border:1px solid #263248;border-radius:12px}
+#tierChart h3{margin:0 0 10px;font-size:14px;color:#f5b544}
+.tier-row{display:grid;grid-template-columns:28px 1fr 52px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.tier-track{height:12px;background:#1c2940;border-radius:99px;overflow:hidden}
+.tier-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b97a1e,#f5b544,#ffe1a1);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.tier-num{color:#9fb0c3;text-align:right}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:hover,nav a:hover,.player:hover{transform:none}}
+</style></head><body>
+<header><canvas id="shaderBg" aria-hidden="true"></canvas><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除选手并可注销选手账号（已锁定的报名信息只有主办人能改）。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">动态积分·让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
@@ -73,7 +101,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#f5b544;text
 <div class="row"><button id="saveBtn">立即报名</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
 <p class="note" id="hint"></p></form></section>
 
-<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="list" class="grid"></div>
+<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="tierChart" aria-label="各档位人数分布"></div><div id="list" class="grid"></div>
 <p class="note" id="listHint"></p></section>
 
 <section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
@@ -622,4 +650,51 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
   close.onclick=()=>{bar.hidden=true;localStorage.setItem('ice-install-dismissed','1');};
   window.addEventListener('appinstalled',()=>{bar.hidden=true;});
 })();
-</script></body></html>
+</script>
+<script>
+// 动效层（本地实现，不加载任何海外CDN；不参与报名/登录/指纹逻辑，失败不影响功能）
+// 1) Paper Shaders 理念：WebGL 流光背景（冰美式咖啡色），低功耗、隐藏时暂停
+(function(){
+  var c=document.getElementById('shaderBg');if(!c)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var gl=c.getContext('webgl',{antialias:false,alpha:true});if(!gl)return;
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs=['precision mediump float;uniform vec2 r;uniform float t;',
+  'float n(vec2 p){return sin(p.x)*sin(p.y);}',
+  'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*3.2;',
+  'float w=n(q+vec2(t*.22,t*.13))+n(q*1.7-vec2(t*.16,t*.2))*.6+n(q*3.1+vec2(-t*.1,t*.18))*.35;',
+  'float m=smoothstep(-1.2,1.6,w+uv.x*.8-uv.y*.5);',
+  'vec3 deep=vec3(.043,.055,.075);vec3 coffee=vec3(.23,.13,.05);vec3 amber=vec3(.96,.71,.27);',
+  'vec3 col=mix(deep,coffee,m);col+=amber*pow(max(m-.55,0.),2.2)*.55;',
+  'col*= .75+.45*uv.y;gl_FragColor=vec4(col,1.);}'].join('');
+  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+  var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),raf=0,start=performance.now();
+  function resize(){var d=Math.min(window.devicePixelRatio||1,1.5)*.6;var w=Math.max(2,Math.floor(c.clientWidth*d)),h=Math.max(2,Math.floor(c.clientHeight*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}}
+  function frame(now){raf=0;if(document.hidden)return;resize();gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(now-start)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(frame);}
+  function kick(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
+  document.addEventListener('visibilitychange',kick);window.addEventListener('resize',kick);kick();
+})();
+// 2) Evil Charts 理念：档位分布动画条（只读名单DOM，不改报名数据）
+(function(){
+  var box=document.getElementById('tierChart'),list=document.getElementById('list');if(!box||!list)return;
+  var tiers=['S','A','B','C'];
+  function draw(){
+    var counts={S:0,A:0,B:0,C:0},badges=list.querySelectorAll('.badge');
+    badges.forEach(function(b){var t=(b.textContent||'').trim().charAt(0);if(counts.hasOwnProperty(t))counts[t]++;});
+    var total=tiers.reduce(function(a,t){return a+counts[t];},0),max=Math.max.apply(null,tiers.map(function(t){return counts[t];}).concat([1]));
+    box.innerHTML='<h3>档位分布'+(total?'（共'+total+'人）':'')+'</h3>'+tiers.map(function(t){
+      var pct=total?Math.round(counts[t]/total*100):0;
+      return '<div class="tier-row"><b>'+t+'档</b><div class="tier-track"><div class="tier-fill" data-w="'+(counts[t]/max*100)+'"></div></div><span class="tier-num">'+counts[t]+'人 · '+pct+'%</span></div>';
+    }).join('');
+    requestAnimationFrame(function(){box.querySelectorAll('.tier-fill').forEach(function(el){el.style.width=el.getAttribute('data-w')+'%';});});
+  }
+  new MutationObserver(draw).observe(list,{childList:true});draw();
+})();
+</script>
+</body></html>
