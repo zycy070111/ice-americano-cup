@@ -75,6 +75,55 @@ input:focus,select:focus,textarea:focus{border-color:#f5b544;box-shadow:0 0 0 3p
 .tier-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b97a1e,#f5b544,#ffe1a1);transition:width .8s cubic-bezier(.22,1,.36,1)}
 .tier-num{color:#9fb0c3;text-align:right}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:hover,nav a:hover,.player:hover{transform:none}}
+
+/* ===== 2026-12-23 B谷歌Material间距 + 点击呼吸感（单套不混A/C/D） ===== */
+/* B tokens: 基准4/8，页边距16，卡片内边距14-16，模块间距16-24，圆角16/全圆按钮，触控区>=48 */
+header{padding:24px 16px 20px}
+h1{font-size:32px;line-height:1.2;margin:4px 0 8px}
+header .note{margin:8px 0 16px}
+main{padding:16px}
+.card{padding:16px;margin:0 0 16px;border-radius:16px;transition:transform .22s cubic-bezier(.34,1.4,.64,1),box-shadow .22s ease,border-color .22s ease}
+.card:last-child{margin-bottom:0}
+h2{margin:0 0 12px;font-size:22px;line-height:1.3}
+h3{margin:24px 0 8px}
+.grid{gap:8px}
+.player{padding:14px;border-radius:16px;transition:transform .2s cubic-bezier(.34,1.5,.64,1),box-shadow .2s ease,border-color .2s ease}
+.player.compact{padding:12px}
+.player.compact summary{gap:4px;min-height:48px;justify-content:center}
+.pdetail{margin-top:12px;padding-top:12px}
+.pdetail .note{margin:8px 0}
+.acct{padding:12px 16px;margin:0 0 8px;border-radius:16px}
+.acct summary{min-height:48px}
+input,select,textarea{min-height:48px;padding:12px 16px;margin:4px 0 16px;border-radius:12px;font-size:16px}
+button{min-height:48px;padding:12px 20px;border-radius:999px;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.pdetail button{min-height:48px;padding:8px 16px;font-size:14px}
+.row{gap:8px}
+nav{gap:8px;margin-top:16px}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:999px}
+#installBar{gap:12px;border-radius:16px;padding:16px;margin:0 0 16px}
+#tierChart{margin:0 0 16px;padding:16px;border-radius:16px}
+#tierChart h3{margin:0 0 12px}
+.tier-row{gap:8px;margin:8px 0}
+table{margin:12px 0}th,td{padding:12px}
+details{padding:4px 0}
+summary{min-height:48px;display:flex;align-items:center}
+ul,ol{margin:8px 0 16px}
+.note{line-height:1.6}
+/* 主按钮克制呼吸光晕：慢、弱、不闪烁 */
+@keyframes btnBreathe{0%,100%{box-shadow:0 2px 10px rgba(245,181,84,.16)}50%{box-shadow:0 4px 20px rgba(245,181,84,.38)}}
+#saveBtn:not(:disabled),#loginBtn:not(:disabled),#installBtn:not(:disabled){animation:btnBreathe 3.2s ease-in-out infinite}
+/* 点击高光扩散（涟漪） */
+button::before,nav a::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 42%,transparent 68%);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform .45s ease,opacity .45s ease;pointer-events:none}
+button:active::before,nav a:active::before{transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform .28s ease,opacity .12s ease}
+/* 按下缩放，松开靠弹性曲线回弹 */
+button:active:not(:disabled),nav a:active{transform:scale(.96)}
+.card:active{transform:scale(.995);border-color:#3a4f73;box-shadow:0 6px 22px rgba(0,0,0,.30)}
+.player:active{transform:scale(.98);border-color:#f5b544;box-shadow:0 6px 18px rgba(245,181,84,.16)}
+@media(prefers-reduced-motion:reduce){
+ #saveBtn,#loginBtn,#installBtn{animation:none!important}
+ button::before,nav a::before{display:none}
+ button:active,nav a:active,.card:active,.player:active{transform:none}
+}
 </style></head><body>
 <header><canvas id="shaderBg" aria-hidden="true"></canvas><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除选手并可注销选手账号（已锁定的报名信息只有主办人能改）。</p>
