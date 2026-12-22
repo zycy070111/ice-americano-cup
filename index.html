@@ -124,13 +124,47 @@ button:active:not(:disabled),nav a:active{transform:scale(.96)}
  button::before,nav a::before{display:none}
  button:active,nav a:active,.card:active,.player:active{transform:none}
 }
-</style></head><body>
+
+/* ===== 2026-12-23 底部导航多页（B Material，克制淡入淡出，无位移/弹跳） ===== */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{padding-bottom:24px}
+#installBar{bottom:calc(96px + env(safe-area-inset-bottom))}
+.page{display:none}
+.page.active{display:block;animation:pageFade .28s ease both}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+body:not([data-page="home"]) header{padding:16px}
+body:not([data-page="home"]) header h1{font-size:22px;margin:2px 0 8px}
+body:not([data-page="home"]) header>.note,body:not([data-page="home"]) header nav{display:none}
+body:not([data-page="home"]) header .sub{font-size:11px}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.home-stat{background:#151d2a;border:1px solid #263248;border-radius:16px;padding:16px 12px;text-align:center}
+.home-stat b{display:block;font-size:20px;color:#f5b544;margin-bottom:4px}
+.home-stat span{color:#9fb0c3;font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{min-height:64px;text-align:left;background:#151d2a;color:#eef2f7;border:1px solid #263248;border-radius:16px;padding:16px}
+.quick button b{display:block;font-size:16px;margin-bottom:4px}
+.quick button span{color:#9fb0c3;font-size:13px;font-weight:400}
+.quick button.primary{background:#f5b544;color:#111;border-color:#f5b544}
+.quick button.primary span{color:#5a3a12}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(13,18,27,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #263248}
+.bottomNav .navInner{position:relative;max-width:980px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.navIndicator{position:absolute;top:0;left:0;width:20%;height:100%;padding:0 4px;transform:translateX(calc(var(--idx,0)*100%));transition:transform .32s ease;pointer-events:none}
+.navIndicator i{display:block;height:100%;background:rgba(245,181,84,.16);border:1px solid rgba(245,181,84,.35);border-radius:999px}
+.bottomNav button{position:relative;z-index:1;min-height:56px;padding:8px 4px;background:transparent;color:#9fb0c3;border-radius:999px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:color .25s ease}
+.bottomNav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottomNav button.active{color:#f5b544}
+.bottomNav button:active{transform:none}
+.bottomNav button::before,.bottomNav button::after{display:none}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}.navIndicator{transition:none}}
+</style></head><body data-page="home">
 <header><canvas id="shaderBg" aria-hidden="true"></canvas><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除选手并可注销选手账号（已锁定的报名信息只有主办人能改）。</p>
 <div class="row"><span id="who" class="note">正在连接…</span><button id="logout" class="ghost" hidden>退出登录</button></div>
 <nav><a href="#signup">报名说明</a><a href="#rules">赛制规则</a><a href="#wanted">动态积分·让分</a><a href="#schedule">赛程安排</a><a href="#prizes">奖项</a><a href="#faq">常见问题</a></nav></header>
-<main>
-<div id="installBar" hidden><p><b>把冰美式杯放到桌面</b><br><span class="note" id="installText">像小程序一样点开就能报名看名单。</span></p><div class="row"><button id="installBtn" type="button">添加到桌面</button><button id="installClose" type="button" class="ghost">不用了</button></div></div>
+<main><div class="page active" data-page="home" id="page-home"><section class="card"><h2>寒假开打，报名中</h2><p class="note">三角洲行动 1v1 单挑杯：先注册再报名，报名绑定账号。动态积分让分，强弱都有得打，双组双冠军。</p><div class="quick"><button type="button" class="primary" data-go="signup"><b>立即报名</b><span>注册登录后填表</span></button><button type="button" data-go="players"><b>选手名单</b><span>看谁已经报名</span></button><button type="button" data-go="rules"><b>赛制规则</b><span>积分、让分与装备</span></button><button type="button" data-go="more"><b>赛程奖项</b><span>安排、奖项与问答</span></button></div></section>
+<div class="home-stats"><div class="home-stat"><b>航天基地</b><span>唯一地图</span></div><div class="home-stat"><b>13局制</b><span>动态让分</span></div><div class="home-stat"><b>双冠军</b><span>巅峰组 / 新锐组</span></div></div>
+<section class="card"><h2>怎么参加</h2><ol><li>在「报名」页注册登录（不用等邮件）。</li><li>填游戏ID、平台、段位和自评档位保存。</li><li>到「选手」页确认自己已进名单。</li></ol><p class="note">具体日期、报名截止和奖品以管理员最新通知为准。</p></section>
+</div><div class="page" data-page="signup" id="page-signup"><div id="installBar" hidden><p><b>把冰美式杯放到桌面</b><br><span class="note" id="installText">像小程序一样点开就能报名看名单。</span></p><div class="row"><button id="installBtn" type="button">添加到桌面</button><button id="installClose" type="button" class="ghost">不用了</button></div></div>
 <section class="card" id="loginCard"><h2>先注册 / 登录</h2>
 <p class="note">报名要先注册：填邮箱和密码点注册（不用等邮件），登录后再去上方填报名表。报名信息会绑定到你的账号，之后只能改自己的（已锁定的报名信息只有主办人能改）。</p>
 <label>邮箱<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
@@ -150,16 +184,6 @@ button:active:not(:disabled),nav a:active{transform:scale(.96)}
 <div class="row"><button id="saveBtn">立即报名</button><button type="button" class="ghost" id="cancelEdit" hidden>取消编辑</button></div>
 <p class="note" id="hint"></p></form></section>
 
-<section class="card"><h2>选手名单 <span id="count"></span></h2><div id="tierChart" aria-label="各档位人数分布"></div><div id="list" class="grid"></div>
-<p class="note" id="listHint"></p></section>
-
-<section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
-<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。账号详情里能看到设备指纹：同一设备多个账号会标黄警告，同设备已有账号报名时新账号报不了名（家人共用手机可点「放行此设备」）；「封设备」后这台设备换邮箱也注册/报名不了，注销账号后指纹记录保留作历史、但不计入重复拦截（要永久拦请先封设备再注销）。</p>
-<div id="acctList"></div>
-<h3>已封设备</h3><div id="bannedList"><p class="note">暂无已封设备。</p></div>
-<p class="note" id="acctHint"></p></section>
-
-
 <section class="card" id="signup"><h2>报名说明</h2>
 <ol><li>先注册：在上方填邮箱和密码点注册（不用等邮件），登录后再填报名表。</li><li>填游戏ID、平台、段位、自评档位、常用枪/干员，点保存报名。</li>
 <li>报名成功马上出现在选手名单里，并绑定你的账号，登录后只能改自己的（已锁定的报名信息只有主办人能改）。</li>
@@ -169,7 +193,17 @@ button:active:not(:disabled),nav a:active{transform:scale(.96)}
 <li>防重复注册：注册/报名时会记录设备指纹（浏览器特征哈希，只有管理员能看到）。一台设备只能报一个名，换邮箱重复注册会被认出；被封的设备注册/报名都会被拦。家人共用一台手机报名的，提前找管理员放行。</li></ol>
 <p class="note">时间：寒假开打，人数凑齐再定具体日期，预计一晚上打完。报名截止、比赛日期和奖品以管理员最新通知为准。</p></section>
 
-<section class="card" id="rules"><h2>赛制规则</h2>
+</div><div class="page" data-page="players" id="page-players"><section class="card"><h2>选手名单 <span id="count"></span></h2><div id="tierChart" aria-label="各档位人数分布"></div><div id="list" class="grid"></div>
+<p class="note" id="listHint"></p></section>
+
+<section class="card" id="adminCard" hidden><h2>管理员 · 账号管理 <span id="acctCount"></span></h2>
+<p class="note">只有管理员能看到这里。「删除报名」只删名单里的报名、账号保留；「注销账号」会连报名和登录账号一起删掉，不可恢复（之后可用同一邮箱重新注册）。不能注销自己和其他管理员。只有超级管理员（主办人账号）能设置/取消管理员，其他管理员没有这个权限；已锁定的报名信息也只有超级管理员能改/删，其他管理员和选手本人都改不了。账号详情里能看到设备指纹：同一设备多个账号会标黄警告，同设备已有账号报名时新账号报不了名（家人共用手机可点「放行此设备」）；「封设备」后这台设备换邮箱也注册/报名不了，注销账号后指纹记录保留作历史、但不计入重复拦截（要永久拦请先封设备再注销）。</p>
+<div id="acctList"></div>
+<h3>已封设备</h3><div id="bannedList"><p class="note">暂无已封设备。</p></div>
+<p class="note" id="acctHint"></p></section>
+
+
+</div><div class="page" data-page="rules" id="page-rules"><section class="card" id="rules"><h2>赛制规则</h2>
 <p><span class="tag">积分轮</span><span class="tag">双组淘汰</span><span class="tag">双冠军</span></p>
 <ul><li><b>地图只打航天基地</b>，不打其他地图。</li>
 <li><b>胜负结算</b>：打完全部小局仍无人达到所需胜局时，小局胜数多的一方获胜；若小局胜数相同（平局），评级低的一方获胜；同级平局则加打1小局决胜。</li>
@@ -214,7 +248,7 @@ button:active:not(:disabled),nav a:active{transform:scale(.96)}
 <li><b>连胜debuff</b>：只在达成第2连胜后的下一场带一次debuff，自选一个：禁常用枪 / 头甲降1级 / 首回合不用大招；第3连胜起不再重复触发，输一场连胜清零、重新计数（与连胜额外+1同一规则）。</li>
 <li>具体对阵的等级差、让分会在赛程表里标明。</li></ul></section>
 
-<section class="card" id="schedule"><h2>赛程安排表（12人模板）</h2>
+</div><div class="page" data-page="more" id="page-more"><section class="card" id="schedule"><h2>赛程安排表（12人模板）</h2>
 <p class="note">下面按12人排：积分轮4轮（相近积分配对、不重复对手）→ 前6巅峰组、后6新锐组双组淘汰。报名截止后管理员把真实对阵和时间填进来，预计一晚上约2.5小时打完，时间均为示意。</p>
 <h3>积分轮（4轮）</h3>
 <div class="scroll"><table><tr><th>轮次</th><th>示意时间</th><th>对阵</th><th>比分</th></tr>
@@ -246,7 +280,9 @@ button:active:not(:disabled),nav a:active{transform:scale(.96)}
 <details><summary>想注销账号怎么办？</summary><p class="note">找管理员注销：报名和登录账号会一起删掉，不可恢复，之后可用同一邮箱重新注册。</p></details>
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
-</main>
+</div></main>
+<nav class="bottomNav" aria-label="主导航"><div class="navInner" id="navInner"><span class="navIndicator" aria-hidden="true"><i></i></span><button type="button" data-go="home" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>首页</button><button type="button" data-go="signup" aria-label="报名"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>报名</button><button type="button" data-go="players" aria-label="选手"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6"/><path d="M18.5 15.5c1.7.7 2.5 2.2 2.5 4.5"/></svg>选手</button><button type="button" data-go="rules" aria-label="规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>规则</button><button type="button" data-go="more" aria-label="更多"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>更多</button></div></nav>
+
 <script src="config.js"></script>
 <script>
 // 不依赖境外CDN：直接用fetch连Supabase（朋友没VPN时CDN库加载失败会导致按钮没反应）
@@ -744,6 +780,59 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
     requestAnimationFrame(function(){box.querySelectorAll('.tier-fill').forEach(function(el){el.style.width=el.getAttribute('data-w')+'%';});});
   }
   new MutationObserver(draw).observe(list,{childList:true});draw();
+})();
+</script>
+
+<script>
+// 页面切换层（独立脚本，不改报名/登录/管理员/指纹业务逻辑）：克制淡入淡出，无位移弹跳
+(function(){
+  var pages=['home','signup','players','rules','more'];
+  var legacy={signup:['signup','signup'],rules:['rules','rules'],wanted:['rules','wanted'],schedule:['more','schedule'],prizes:['more','prizes'],faq:['more','faq']};
+  var current='home';
+  function show(page,target){
+    if(pages.indexOf(page)<0)page='home';
+    current=page;
+    document.body.setAttribute('data-page',page);
+    document.querySelectorAll('.page').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-page')===page);});
+    document.querySelectorAll('.bottomNav button[data-go]').forEach(function(b){
+      var on=b.getAttribute('data-go')===page;
+      b.classList.toggle('active',on);
+      if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    var inner=document.getElementById('navInner');
+    if(inner)inner.style.setProperty('--idx',pages.indexOf(page));
+    if(target){
+      var t=document.getElementById(target);
+      if(t){requestAnimationFrame(function(){t.scrollIntoView({block:'start'});});return;}
+    }
+    window.scrollTo(0,0);
+  }
+  function fromHash(){
+    var h=(location.hash||'').replace(/^#/,'');
+    if(h.indexOf('/')===0){show(h.slice(1));return;}
+    if(legacy[h]){var m=legacy[h];show(m[0],m[1]);try{history.replaceState(null,'','#/'+m[0]);}catch(e){}return;}
+    show('home');
+  }
+  document.addEventListener('click',function(e){
+    var go=e.target.closest?e.target.closest('[data-go]'):null;
+    if(go){var page=go.getAttribute('data-go');if(location.hash==='#/'+page)show(page);else location.hash='#/'+page;return;}
+    // 选手/管理员点编辑：业务脚本会把表单切到编辑态，这里只负责切回报名页并定位表单
+    var edit=e.target.closest?e.target.closest('[data-edit]'):null;
+    if(edit){show('signup');try{history.replaceState(null,'','#\/signup');}catch(err){}
+      setTimeout(function(){var f=document.getElementById('formCard');if(f)f.scrollIntoView({block:'start'});},60);}
+  });
+  // 兜底：表单标题变成“管理员编辑/编辑报名”时自动切报名页
+  var title=document.getElementById('formTitle');
+  if(title&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(/编辑/.test(title.textContent||'')&&current!=='signup'){
+        show('signup');try{history.replaceState(null,'','#\/signup');}catch(e){}
+        setTimeout(function(){var f=document.getElementById('formCard');if(f)f.scrollIntoView({block:'start'});},60);
+      }
+    }).observe(title,{childList:true,characterData:true,subtree:true});
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
 })();
 </script>
 </body></html>
