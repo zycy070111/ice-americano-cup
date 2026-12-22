@@ -156,6 +156,33 @@ body:not([data-page="home"]) header .sub{font-size:11px}
 .bottomNav button:active{transform:none}
 .bottomNav button::before,.bottomNav button::after{display:none}
 @media(prefers-reduced-motion:reduce){.page.active{animation:none}.navIndicator{transition:none}}
+
+/* ===== 2026-12-23 选手卡浮层放大（B Material，自然淡入，不撑网格） ===== */
+.tier-row{grid-template-columns:36px minmax(0,1fr) auto}
+.tier-num{white-space:nowrap}
+#list{align-items:start}
+#list .player.compact{min-height:104px}
+body.player-ui #list .player.compact .pdetail{display:none}
+#playerOverlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#playerOverlay[hidden]{display:none!important}
+.playerBackdrop{position:absolute;inset:0;background:rgba(4,7,12,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .24s ease}
+.playerSheet{position:relative;width:min(520px,100%);max-height:calc(100dvh - 128px);overflow:auto;background:#151d2a;border:1px solid #3a4f73;border-radius:16px;padding:16px;box-shadow:0 18px 48px rgba(0,0,0,.5);opacity:0;transform:scale(.98);transition:opacity .24s ease,transform .24s ease}
+#playerOverlay.open .playerBackdrop{opacity:1}
+#playerOverlay.open .playerSheet{opacity:1;transform:scale(1)}
+#playerClose{position:absolute;top:8px;right:8px;z-index:2;width:48px;min-height:48px;padding:0;border-radius:999px;background:#22314a;color:#eef2f7;font-size:22px;line-height:1}
+#playerClose::before,#playerClose::after{display:none}
+.playerSheet .player.compact{border:0;background:transparent;padding:8px 0 0;min-height:0}
+.playerSheet .player.compact summary{cursor:pointer;padding-right:48px;gap:8px}
+.playerSheet .chev{display:none}
+.playerSheet .pname{font-size:24px;line-height:1.3;white-space:normal;overflow:visible}
+.playerSheet .pmeta{font-size:14px;white-space:normal;overflow:visible}
+.playerSheet .pdetail{display:block;margin-top:16px;padding-top:16px}
+.playerSheet .pdetail .note{font-size:15px}
+.playerSheet .pdetail .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}
+.playerSheet .pdetail button{width:100%;min-height:48px;padding:8px 12px;border-radius:16px;font-size:14px}
+.playerSheet .pdetail button.danger{background:rgba(122,39,48,.55);color:#ffb3ba;border:1px solid rgba(255,154,165,.35)}
+body.player-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.playerBackdrop,.playerSheet{transition:none}.playerSheet{transform:none}}
 </style></head><body data-page="home">
 <header><canvas id="shaderBg" aria-hidden="true"></canvas><div class="sub">寒假开打 · 报名中</div><h1>三角洲冰美式杯</h1>
 <p class="note">先注册再报名：注册登录后填表，报名会自动绑定账号。所有人可看选手名单；管理员可修改/删除选手并可注销选手账号（已锁定的报名信息只有主办人能改）。</p>
@@ -281,6 +308,7 @@ body:not([data-page="home"]) header .sub{font-size:11px}
 <details><summary>什么时候打？</summary><p class="note">寒假开打，人数凑齐定日期，预计一晚上打完；赛程表模板在上方，真实对阵报名截止后公布。</p></details>
 <details><summary>掉线/迟到怎么办？</summary><p class="note">迟到10分钟判负；掉线在首杀前重开该小局。比分以截图为准。</p></details></section>
 </div></main>
+<div id="playerOverlay" hidden><div class="playerBackdrop" data-player-close></div><div class="playerSheet" role="dialog" aria-modal="true" aria-label="选手详情"><button id="playerClose" type="button" aria-label="关闭选手详情">×</button><div id="playerSheetBody"></div></div></div>
 <nav class="bottomNav" aria-label="主导航"><div class="navInner" id="navInner"><span class="navIndicator" aria-hidden="true"><i></i></span><button type="button" data-go="home" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>首页</button><button type="button" data-go="signup" aria-label="报名"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>报名</button><button type="button" data-go="players" aria-label="选手"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6"/><path d="M18.5 15.5c1.7.7 2.5 2.2 2.5 4.5"/></svg>选手</button><button type="button" data-go="rules" aria-label="规则"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>规则</button><button type="button" data-go="more" aria-label="更多"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>更多</button></div></nav>
 
 <script src="config.js"></script>
@@ -833,6 +861,72 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
   }
   window.addEventListener('hashchange',fromHash);
   fromHash();
+})();
+</script>
+<script>
+// 选手详情浮层（独立UI脚本）：移动原details节点进浮层，按钮原onclick不重绑；关闭移回原位
+(function(){
+  var overlay=document.getElementById('playerOverlay'),body=document.getElementById('playerSheetBody'),list=document.getElementById('list'),closeBtn=document.getElementById('playerClose');
+  if(!overlay||!body||!list||!closeBtn)return;
+  document.body.classList.add('player-ui');
+  var current=null,placeholder=null,lastFocus=null,suppress=false,closeTimer=0;
+  function restore(){
+    if(!current)return;
+    suppress=true;
+    current.removeAttribute('open');
+    if(placeholder&&placeholder.parentNode)placeholder.parentNode.replaceChild(current,placeholder);
+    else if(current.parentNode)current.parentNode.removeChild(current);
+    suppress=false;
+    current=null;placeholder=null;
+  }
+  function finishClose(restoreNode){
+    clearTimeout(closeTimer);
+    overlay.classList.remove('open');overlay.hidden=true;
+    document.body.classList.remove('player-open');
+    if(restoreNode)restore();else{current=null;placeholder=null;body.innerHTML='';}
+    if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+    lastFocus=null;
+  }
+  function close(immediate){
+    if(!current&&overlay.hidden)return;
+    if(immediate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishClose(true);return;}
+    overlay.classList.remove('open');
+    clearTimeout(closeTimer);closeTimer=setTimeout(function(){finishClose(true);},240);
+  }
+  function open(card,summary){
+    if(current===card){close(false);return;}
+    if(current)finishClose(true);
+    clearTimeout(closeTimer);
+    lastFocus=summary||card.querySelector('summary');
+    placeholder=document.createComment('player-card');
+    suppress=true;
+    card.parentNode.insertBefore(placeholder,card);
+    body.appendChild(card);
+    suppress=false;
+    current=card;
+    card.setAttribute('open','');
+    overlay.hidden=false;
+    document.body.classList.add('player-open');
+    requestAnimationFrame(function(){overlay.classList.add('open');closeBtn.focus({preventScroll:true});});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t.closest)return;
+    var sheetSummary=t.closest('#playerSheetBody .player.compact > summary');
+    if(sheetSummary){e.preventDefault();close(false);return;}
+    var summary=t.closest('#list .player.compact > summary');
+    if(summary){e.preventDefault();open(summary.parentNode,summary);return;}
+    if(t.closest('[data-player-close]')||t.closest('#playerClose')){close(false);return;}
+    // 编辑会由页面切换脚本切到报名页：立即收起浮层并移回原卡
+    if(t.closest('[data-edit]'))close(true);
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&current)close(false);});
+  window.addEventListener('hashchange',function(){if(current&&location.hash!=='#/players')close(true);});
+  // 名单重渲染（删除/保存等）时丢弃旧浮层节点，避免残留旧按钮
+  new MutationObserver(function(){
+    if(suppress||!current)return;
+    if(!placeholder||!document.contains(placeholder))finishClose(false);
+  }).observe(list,{childList:true});
 })();
 </script>
 </body></html>
