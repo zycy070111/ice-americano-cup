@@ -442,7 +442,7 @@ function renderAccounts(){
   $('acctCount').textContent='（'+accounts.length+'个账号）';
   $('acctList').innerHTML=accounts.map(a=>`<details class="player acct"><summary><span class="amail">${esc(a.email||'（无邮箱）')}</span><span class="chev">▾</span></summary>
    <div class="pdetail">${a.email===SUPER_EMAIL?'<span class="bound">超级管理员</span>':a.is_admin?'<span class="bound">管理员</span>':''}${user&&a.user_id===user.id?'<span class="unbound">我</span>':''}${a.duplicate_accounts>0?`<span class="warn">同设备多账号（另有${a.duplicate_accounts}个）</span>`:''}${a.is_banned?'<span class="banned">设备已封</span>':''}${a.is_whitelisted?'<span class="bound">设备已放行</span>':''}
-   <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}${a.fingerprint?'<br>设备指纹：'+esc(fpShort(a.fingerprint)):'<br>设备指纹：未记录（还没登录过新版官网）'}</p>
+   <p class="note">${a.game_id?'已报名：'+esc(a.game_id):'未报名'} · 注册于 ${a.created_at?esc(new Date(a.created_at).toLocaleString('zh-CN')):'未知'}${a._devices>1?' · '+a._devices+'台设备':''}${a.fingerprint?'<br>设备指纹：'+esc(fpShort(a.fingerprint)):'<br>设备指纹：未记录（还没登录过新版官网）'}</p>
    <div class="row">${isSuper&&a.email!==SUPER_EMAIL?(a.is_admin?`<button class="ghost" data-unadmin="${a.user_id}">取消管理员</button>`:`<button data-makeadmin="${a.user_id}">设为管理员</button>`):''}${a.fingerprint&&a.email!==SUPER_EMAIL?(a.is_banned?`<button class="ghost" data-unban="${a.user_id}">解封设备</button>`:`<button class="danger" data-ban="${a.user_id}">封设备</button>`)+(a.is_whitelisted?`<button class="ghost" data-unwhitelist="${a.user_id}">取消放行</button>`:`<button class="ghost" data-whitelist="${a.user_id}">放行此设备</button>`):''}${!a.is_admin&&(!user||a.user_id!==user.id)&&(!players.some(p=>isLocked(p)&&p.owner_id===a.user_id)||isSuper)?`<button class="danger" data-deluser="${a.user_id}">注销账号</button>`:''}</div></div>
    </details>`).join('')||'<p class="note">暂无账号，或账号列表还没开通（见下方提示）。</p>';
   document.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>delAccount(b.dataset.deluser));
@@ -478,7 +478,10 @@ async function loadAccounts(){
     setHint($('acctHint'),rpcMissing(error)?'账号管理还没开通：需先在 Supabase SQL Editor 运行 admin-delete-account-migration.sql，运行后刷新本页。':'账号列表读取失败：'+error.message,'err');
     return;
   }
-  accounts=data||[];setHint($('acctHint'),'');renderAccounts();
+  // 去重：admin_list_accounts 按设备记录返回，同一账号多台设备会多行，只保留一张卡
+  const seenAcct=new Map();
+  for(const a of (data||[])){const k=a.user_id||a.email;if(!k)continue;if(seenAcct.has(k)){seenAcct.get(k)._devices=(seenAcct.get(k)._devices||1)+1}else{seenAcct.set(k,{...a,_devices:1})}}
+  accounts=[...seenAcct.values()];setHint($('acctHint'),'');renderAccounts();
   const bd=await sb.rpc('admin_list_banned_devices');
   bannedDevices=bd.error?[]:(bd.data||[]);renderBannedDevices();
 }
